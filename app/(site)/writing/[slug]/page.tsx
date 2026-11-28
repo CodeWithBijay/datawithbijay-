@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = await getPost((await params).slug);
   if (!p) return {};
   const title = `${p.title} · Bijay Paudel`;
-  const images = p.cover ? [{ url: p.cover }] : [{ url: "/og-card.png", width: 1200, height: 630 }];
+  const images = p.cover ? [{ url: p.cover, alt: p.title }] : [{ url: "/og-card.png", width: 1200, height: 630 }];
   return {
     title,
     description: p.summary,
@@ -53,7 +53,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         {p.tags.length > 0 && (
           <div className="cp-tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
         )}
-        {p.cover && <img className="cp-cover" src={p.cover} alt="" />}
+        {p.cover && <img className="cp-cover" src={p.cover} alt={`Cover image: ${p.title}`} />}
         <div className="cp-body" dangerouslySetInnerHTML={{ __html: p.html }} />
         <footer className="cp-foot">
           <a href="/writing">← More writing</a>

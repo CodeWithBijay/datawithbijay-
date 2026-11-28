@@ -98,7 +98,7 @@ function Chart({ series }: { series: Row[] }) {
 export default async function Stats() {
   const d = await load();
   const run = d?.run;
-  const when = (t: unknown) => (t ? new Date(String(t)).toLocaleString("en-US", { timeZone: CT, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " CT" : "—");
+  const when = (t: unknown) => (t ? new Date(String(t)).toLocaleString("en-US", { timeZone: CT, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " CT" : "–");
   const totalDevices = Math.max(1, ...[0], (d?.devices || []).reduce((a, r) => a + n(r.v), 0));
   return (
     <main className="st">
@@ -132,7 +132,7 @@ export default async function Stats() {
           </div>
 
           <div className="st-box">
-            <div className="st-h"><span>FIG. S1 — PAGE VIEWS PER DAY · LAST 30 DAYS</span><span>reporting.daily_traffic</span></div>
+            <div className="st-h"><span>FIG. S1 · PAGE VIEWS PER DAY · LAST 30 DAYS</span><span>reporting.daily_traffic</span></div>
             <Chart series={d.series} />
           </div>
 

@@ -15,7 +15,7 @@ const TYPES = ["Analytics", "Data Engineering", "Machine Learning", "Dashboards"
 
 const entry = (what: string) =>
   fields.object({
-    when: fields.text({ label: "When", description: 'e.g. "Apr 2025 — present" or "expected Dec 2026"', validation: { isRequired: true } }),
+    when: fields.text({ label: "When", description: 'e.g. "Apr 2025 – present" or "expected Dec 2026"', validation: { isRequired: true } }),
     title: fields.text({ label: what === "certificate" ? "Certificate name" : what === "education" ? "Degree" : "Role", validation: { isRequired: true } }),
     org: fields.text({ label: what === "certificate" ? "Issued by" : what === "education" ? "School" : "Organization", validation: { isRequired: true } }),
     details: fields.text({ label: "Details", multiline: true }),
