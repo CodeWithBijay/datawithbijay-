@@ -1,0 +1,12 @@
+# ai.txt for bijay-paudel.com.np
+# The content and design of this site may not be used to train AI models.
+# AI search and answer tools may read pages to answer questions about Bijay Paudel and link back to the site.
+# The same rules are in /robots.txt. Questions: hello@bijay-paudel.com.np
+
+User-Agent: *
+Disallow: /api/
+Disallow: /keystatic
+Disallow: /admin
+
+# Training use
+Training: disallowed

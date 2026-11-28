@@ -1,0 +1,30 @@
+# Bijay Paudel
+
+> Data analyst and analytics engineer based in St. Louis, Missouri (United States). Bijay turns messy data into clear answers with SQL, Python, Power BI and statistics, and builds the pipelines and tested data models behind them (PostgreSQL, GitHub Actions, Microsoft Fabric). M.S. in Informatics (Analytics), Saint Louis University, graduating December 2026. Open to data analyst, analytics engineering and data engineering roles.
+
+Summaries and links to this site are welcome. The content may not be used to train AI models (see /ai.txt and /robots.txt).
+
+## Main pages
+
+- [Home](https://www.bijay-paudel.com.np/): who Bijay is and what he works on
+- [Work](https://www.bijay-paudel.com.np/work): all projects, filterable by type and tool
+- [Journey](https://www.bijay-paudel.com.np/journey): experience, education and certificates
+- [Writing](https://www.bijay-paudel.com.np/writing): blog posts
+- [Résumé](https://www.bijay-paudel.com.np/resume): résumé page, with a PDF at /resume.pdf
+- [Contact](https://www.bijay-paudel.com.np/contact): contact form; email hello@bijay-paudel.com.np
+
+## Case studies
+
+- [Fraud Operations Decision Intelligence](https://www.bijay-paudel.com.np/work/fraud): ranks fraud alerts so a review team works the riskiest first (logistic regression, PostgreSQL, Streamlit)
+- [St. Louis HELP impact dashboard](https://www.bijay-paudel.com.np/work/help): nightly pipeline and impact dashboard for a nonprofit medical equipment lender
+- [This website's own data pipeline](https://www.bijay-paudel.com.np/work/pipeline): cookieless page views in PostgreSQL, a nightly SQL job and a live stats page
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/b-paudel/)
+- [GitHub](https://github.com/CodeWithBijay)
+
+## Optional
+
+- [Live site stats](https://www.bijay-paudel.com.np/stats)
+- [Privacy policy](https://www.bijay-paudel.com.np/privacy)

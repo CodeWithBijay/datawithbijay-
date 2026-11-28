@@ -1,0 +1,18 @@
+/* TEAM */
+Designed, written and built by: Bijay Paudel
+Role: Data Analyst & Analytics Engineer
+Site: https://www.bijay-paudel.com.np
+Contact: hello@bijay-paudel.com.np
+LinkedIn: https://www.linkedin.com/in/b-paudel/
+GitHub: https://github.com/CodeWithBijay
+From: St. Louis, Missouri, USA (originally Nepal)
+
+/* THANKS */
+Tally, the robot who guards the 404 page
+
+/* SITE */
+Last update: 2026/11/28
+Language: English
+Standards: HTML5, CSS3, TypeScript
+Components: Next.js, React, Keystatic, PostgreSQL (Neon), Vercel
+Fonts: Inter, Space Grotesk, JetBrains Mono, IBM Plex Sans Condensed (served from this site)
