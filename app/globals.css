@@ -1064,7 +1064,11 @@ a.post.cms-post{color:inherit;text-decoration:none}
 .ntk-lbl i{width:7px;height:7px;border-radius:50%;background:#04211c;animation:ntkPulse 1.6s ease-in-out infinite}
 @keyframes ntkPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
 .ntk-win{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 60px),transparent);mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 60px),transparent)}
-.ntk-track{display:flex;width:max-content;animation:ntkMove var(--ntk-dur,40s) linear infinite}
+.ntk-track{display:flex;width:max-content;transform:translateX(110vw)}
+.ntk.run .ntk-track{transform:none;animation:ntkMove var(--ntk-dur,40s) linear infinite}
+/* entrance: label wipes in, its blinking dot pops */
+.ntk-lbl{clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.65,0,.35,1)}
+.ntk.in .ntk-lbl{clip-path:inset(0 -12px 0 0)}
 .ntk:hover .ntk-track,.ntk.hold .ntk-track{animation-play-state:paused}
 @keyframes ntkMove{to{transform:translateX(-50%)}}
 .ntk-g{display:flex;align-items:center;flex:none}
@@ -1079,6 +1083,6 @@ a.post.cms-post{color:inherit;text-decoration:none}
 .ntk-d{color:#fbbf24;font-size:11px;letter-spacing:.08em}
 .ntk-sep{color:rgba(94,234,212,.4);font-size:8px;padding:0 22px}
 @media (max-width:640px){.ntk-lbl{padding:0 10px;font-size:10px}.ntk-it{font-size:11.5px;padding:12px 2px}.ntk-sep{padding:0 14px}}
-@media (prefers-reduced-motion:reduce){.ntk-track{animation:none}.ntk-win{overflow-x:auto;-webkit-mask:none;mask:none}.ntk-g[aria-hidden]{display:none}}
+@media (prefers-reduced-motion:reduce){.ntk-track,.ntk.run .ntk-track{animation:none;transform:none}.ntk-lbl{clip-path:none!important}.ntk-win{overflow-x:auto;-webkit-mask:none;mask:none}.ntk-g[aria-hidden]{display:none}}
 body{overflow-x:clip}
 
