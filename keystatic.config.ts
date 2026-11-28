@@ -33,7 +33,7 @@ export default config({
           h("rect", { width: 26, height: 26, rx: 7, fill: "#5eead4" }),
           h("text", { x: 13, y: 17.5, textAnchor: "middle", fontFamily: "Space Grotesk, Inter, sans-serif", fontWeight: 700, fontSize: 12, fill: "#04211c" }, "BP")),
     },
-    navigation: { Content: ["projects", "posts"], About: ["journey"] },
+    navigation: { Content: ["projects", "posts", "updates"], About: ["journey"] },
   },
 
   collections: {
