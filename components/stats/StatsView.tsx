@@ -163,13 +163,25 @@ function Heatmap({ cells }: { cells: StatsData["heat"] }) {
 
 function Bubbles({ rows }: { rows: Kv[] }) {
   if (!rows.length) return <p className="st-empty">No questions yet</p>;
-  const max = Math.max(1, ...rows.map((r) => r.v));
+  const max = Math.max(1, ...rows.map((r) => r.v)), total = rows.reduce((a, r) => a + r.v, 0);
   return (
-    <div className="bb st-anim">
-      {rows.map((r, i) => {
-        const s = 64 + Math.sqrt(r.v / max) * 84;
-        return <div key={r.k} className="bb-b" style={{ width: s, height: s, ["--i" as string]: i, ["--a" as string]: 0.25 + (r.v / max) * 0.55 }} title={`${r.k}: ${r.v} questions`}><b>{r.v}</b><span>{r.k}</span></div>;
-      })}
+    <div className="tc st-anim" style={{ ["--n" as string]: rows.length }}>
+      <div className="tc-head">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/tally/happy.webp" width={34} height={34} alt="" />
+        <div><b>Tally</b><span>{fmt(total)} questions in the last 30 days</span></div>
+      </div>
+      <ol className="tc-log" aria-label="Topics visitors asked Tally about, most asked first">
+        {rows.map((r, i) => (
+          <li key={r.k} className="tc-row" style={{ ["--i" as string]: i, ["--w" as string]: `${42 + (r.v / max) * 58}%` }}>
+            <span className="tc-msg">
+              <span className="tc-t">Asked about <b>{r.k}</b></span>
+              <span className="tc-n">{fmt(r.v)} · {Math.round((r.v / total) * 100)}%</span>
+            </span>
+          </li>
+        ))}
+        <li className="tc-typing" aria-hidden="true"><i /><i /><i /></li>
+      </ol>
     </div>
   );
 }
