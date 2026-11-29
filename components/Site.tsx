@@ -16,10 +16,14 @@ export default async function Site({ page = "home" }: { page?: string }) {
   const data = await siteData();
   // "<" is escaped so text inside the content can never close the script tag
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  // Home page shows only projects ticked "Featured" in the editor. The big hand-built layouts are matched by their case-study link.
+  const notFeatured = data.projects.filter((p) => !p.featured && p.links.caseStudy).map((p) => p.links.caseStudy as string);
+  const homeCss = notFeatured.map((c) => `body[data-page=home] .proj[data-case="${c.replace(/[^a-z0-9/_-]/gi, "")}"]{display:none}`).join("");
   return (
     <>
       {/* show the right section from the very first paint, before any JavaScript runs */}
       <style dangerouslySetInnerHTML={{ __html: page === "home" ? "#site:not(.ready) .pg{display:block}" : `#site:not(.ready) #${page}.pg{display:block}` }} />
+      {homeCss && <style dangerouslySetInnerHTML={{ __html: homeCss }} />}
       <script id="cms-data" type="application/json" dangerouslySetInnerHTML={{ __html: json }} />
       <SiteClient />
       <script dangerouslySetInnerHTML={{ __html: BOOT }} />

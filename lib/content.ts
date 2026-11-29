@@ -48,8 +48,18 @@ export async function getPost(slug: string) {
   const e = await reader.collections.posts.read(slug);
   if (!e || e.draft) return null;
   const { node } = await e.content();
-  const html = Markdoc.renderers.html(Markdoc.transform(node));
-  return { slug, title: e.title, date: e.date ?? "", summary: e.summary, topic: e.topic, tags: [...e.tags].filter(Boolean), cover: e.cover ?? null, minutes: Math.max(1, Math.round(words(node) / 220)), html };
+  let html = Markdoc.renderers.html(Markdoc.transform(node));
+  // give every h2/h3 an id so the "On this page" list can link to it
+  const toc: { id: string; text: string; level: number }[] = [];
+  const used = new Set<string>();
+  html = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_m, lvl: string, inner: string) => {
+    const text = inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+    let id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "section";
+    let n = 2; while (used.has(id)) id = `${id.replace(/-\d+$/, "")}-${n++}`;
+    used.add(id); toc.push({ id, text, level: Number(lvl) });
+    return `<h${lvl} id="${id}"><a class="cp-anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>${inner}</h${lvl}>`;
+  });
+  return { slug, title: e.title, date: e.date ?? "", summary: e.summary, topic: e.topic, tags: [...e.tags].filter(Boolean), cover: e.cover ?? null, minutes: Math.max(1, Math.round(words(node) / 220)), html, toc };
 }
 
 export async function getJourney(): Promise<Journey> {

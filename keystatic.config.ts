@@ -60,7 +60,7 @@ export default config({
           ],
           defaultValue: "Shipped",
         }),
-        featured: fields.checkbox({ label: "Featured", description: "Marks the card with ★ Featured. (The two big featured layouts at the top are still edited in the page code.)" }),
+        featured: fields.checkbox({ label: "Featured (show on the home page)", description: "Only featured projects appear on the home page. All projects always appear on the Work page. The big layouts for Fraud, St. Louis HELP and the site pipeline are still edited in the page code." }),
         links: fields.object(
           {
             caseStudy: fields.text({ label: "Case study page on this site", description: "e.g. /work/fraud (leave empty if none)" }),

@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPost, getPosts } from "@/lib/content";
 import PostTracker from "@/components/PostTracker";
+import PostEnhance from "@/components/PostEnhance";
 
 // A blog post written in Keystatic (/keystatic → Blog posts). Built into a static page at deploy time.
+// Layout: reading-progress bar, title block, then the article with a sticky "On this page" list beside it,
+// copy buttons on code blocks, and previous / next posts at the end.
 export const dynamicParams = false;
+
+// the hand-built post (not in the editor) still appears in previous / next
+const HAND_BUILT = { slug: "llm-layers", title: "1 API call → 8 layers: how a company's AI feature grows up", date: "2026-11-21" };
 
 export async function generateStaticParams() {
   return (await getPosts()).map((p) => ({ slug: p.slug }));
@@ -29,39 +35,76 @@ const fmt = (d: string) => {
 };
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = await getPost((await params).slug);
+  const slug = (await params).slug;
+  const p = await getPost(slug);
   if (!p) notFound();
+  const list = [...(await getPosts()).map((x) => ({ slug: x.slug, title: x.title, date: x.date })), HAND_BUILT]
+    .filter((x, i, a) => a.findIndex((y) => y.slug === x.slug) === i)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const at = list.findIndex((x) => x.slug === slug);
+  const newer = at > 0 ? list[at - 1] : null;
+  const older = at >= 0 && at < list.length - 1 ? list[at + 1] : null;
+  const toc = p.toc.filter((t) => t.level === 2);
   const ld = {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.summary, datePublished: p.date,
     author: { "@type": "Person", name: "Bijay Paudel", url: "https://www.bijay-paudel.com.np" },
     mainEntityOfPage: `https://www.bijay-paudel.com.np/writing/${p.slug}`,
   };
   return (
-    <main className="cp">
-      <nav className="cp-top">
-        <a href="/" className="cp-home">Bijay Paudel</a>
-        <a href="/writing" className="cp-back">← All writing</a>
-      </nav>
-      <article className="cp-art">
-        <div className="cp-meta">
-          <span className="cp-topic">{p.topic}</span>
-          <span>{fmt(p.date)}</span>
-          <span>~{p.minutes} min read</span>
+    <>
+      <div className="rp-bar" aria-hidden="true"><i id="rpBar" /></div>
+      <header className="rp-nav">
+        <a href="/" className="rp-brand">Bijay Paudel</a>
+        <nav aria-label="Site">
+          <a href="/work">Work</a>
+          <a href="/writing" aria-current="page">Writing</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </header>
+
+      <main className="rp">
+        <header className="rp-head">
+          <div className="rp-meta">
+            <time dateTime={p.date}>{fmt(p.date)}</time><span aria-hidden="true">·</span><span>{p.minutes} min read</span>
+            {p.topic && <><span aria-hidden="true">·</span><span className="rp-topic">{p.topic}</span></>}
+          </div>
+          <h1>{p.title}</h1>
+          <p className="rp-lead">{p.summary}</p>
+          {p.tags.length > 0 && <ul className="rp-tags" aria-label="Tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>}
+        </header>
+
+        <div className={toc.length > 1 ? "rp-grid" : "rp-grid rp-solo"}>
+          <article className="rp-body">
+            {p.cover && <img className="rp-cover" src={p.cover} alt={`Cover image: ${p.title}`} />}
+            <div className="cp-body" id="rpContent" dangerouslySetInnerHTML={{ __html: p.html }} />
+          </article>
+
+          {toc.length > 1 && (
+            <aside className="rp-toc">
+              <nav aria-label="On this page">
+                <div className="rp-toc-h">On this page</div>
+                <ol>
+                  {toc.map((t) => <li key={t.id}><a href={`#${t.id}`} data-toc={t.id}>{t.text}</a></li>)}
+                </ol>
+              </nav>
+            </aside>
+          )}
         </div>
-        <h1>{p.title}</h1>
-        <p className="cp-lead">{p.summary}</p>
-        {p.tags.length > 0 && (
-          <div className="cp-tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
-        )}
-        {p.cover && <img className="cp-cover" src={p.cover} alt={`Cover image: ${p.title}`} />}
-        <div className="cp-body" dangerouslySetInnerHTML={{ __html: p.html }} />
-        <footer className="cp-foot">
-          <a href="/writing">← More writing</a>
-          <a href="/contact">Talk to me about this →</a>
+
+        <footer className="rp-foot">
+          <nav className="rp-pn" aria-label="More posts">
+            {older ? <a className="rp-pv" href={`/writing/${older.slug}`}><small>← Previous</small><span>{older.title}</span></a> : <span />}
+            {newer ? <a className="rp-nx" href={`/writing/${newer.slug}`}><small>Next →</small><span>{newer.title}</span></a> : <span />}
+          </nav>
+          <div className="rp-end">
+            <a href="/writing">All writing</a>
+            <a href="/contact">Talk to me about this →</a>
+          </div>
         </footer>
-      </article>
+      </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <PostTracker />
-    </main>
+      <PostEnhance />
+    </>
   );
 }
