@@ -22,7 +22,7 @@ const entry = (what: string) =>
     highlight: fields.text({ label: "Highlight (optional)", description: 'Shown as a small badge, e.g. "★ Dean\'s List 2023"' }),
     points: fields.array(fields.text({ label: "Point", multiline: true }), {
       label: what === "experience" ? "What I did (bullet points)" : "Bullet points (optional)",
-      description: "One task or result per point. Visitors see these when they click \"What I did\".",
+      description: "One task or result per point. Visitors see these when they click \"Read more\".",
       itemLabel: (p) => p.value.slice(0, 70),
     }),
     tags: fields.array(fields.text({ label: "Tag" }), {
