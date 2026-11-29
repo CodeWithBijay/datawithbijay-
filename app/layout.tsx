@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: "/" },
+  applicationName: "Bijay Paudel",
+  appleWebApp: { capable: true, title: "Bijay Paudel", statusBarStyle: "black-translucent" },
   authors: [{ name: "Bijay Paudel", url: SITE }],
   keywords: ["Bijay Paudel", "data analyst", "analytics engineer", "data engineer", "SQL", "Python", "PostgreSQL", "Microsoft Fabric", "portfolio"],
   robots: { index: true, follow: true },

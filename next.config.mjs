@@ -6,6 +6,8 @@
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
+  "worker-src 'self'",
+  "manifest-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data: blob:",
@@ -68,6 +70,12 @@ const nextConfig = {
       { source: "/keystatic/:path*", headers: editorHeaders },
       { source: "/keystatic", headers: editorHeaders },
       { source: "/api/keystatic/:path*", headers: editorHeaders },
+      // service worker: always check for a new version, and allow it to control the whole site
+      { source: "/sw.js", headers: [
+        { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+        { key: "Service-Worker-Allowed", value: "/" },
+        { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+      ] },
     ];
   },
 };
