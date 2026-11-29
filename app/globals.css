@@ -1206,3 +1206,9 @@ body[data-page=home] #blog .post.top .stk{display:none}
 .bf[hidden]{display:none}
 body[data-page=home] .bf,body[data-page=home] #bfEmpty{display:none}
 .post.bf-off{display:none}
+/* hand-built "8 layers" post inside the reading layout: keep its own layer styling */
+.rp-hand .al h2{font:600 24px var(--head);margin:4px 0 2px;scroll-margin-top:28px}
+.rp-hand .cp-anchor{display:none}
+.rp-hand .afig{margin:0 0 10px}
+.rp-hand .al p{margin:0 0 14px}
+.rp-hand .stk .ly{opacity:1;transform:none}
