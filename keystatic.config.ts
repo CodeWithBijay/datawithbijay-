@@ -20,6 +20,11 @@ const entry = (what: string) =>
     org: fields.text({ label: what === "certificate" ? "Issued by" : what === "education" ? "School" : "Organization", validation: { isRequired: true } }),
     details: fields.text({ label: "Details", multiline: true }),
     highlight: fields.text({ label: "Highlight (optional)", description: 'Shown as a small badge, e.g. "★ Dean\'s List 2023"' }),
+    tags: fields.array(fields.text({ label: "Tag" }), {
+      label: what === "education" ? "Key courses (optional)" : what === "certificate" ? "Skills covered (optional)" : "Tools and skills (optional)",
+      itemLabel: (p) => p.value,
+    }),
+    link: fields.url({ label: what === "certificate" ? "Credential link (optional)" : what === "education" ? "School website (optional)" : "Link (optional)" }),
   });
 
 export default config({

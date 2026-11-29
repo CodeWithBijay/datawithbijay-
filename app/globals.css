@@ -1261,3 +1261,66 @@ body.pm-on{overflow:hidden}
 @keyframes pmUp{from{opacity:0;transform:translateY(14px)}}
 @keyframes pmFade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.pm-reveal *{animation:none!important}}
+
+/* ---------- Journey: a different design for each tab ---------- */
+.log[data-kind]{border:0;background:none}
+.jempty{color:var(--mut)}
+.jt{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+.jt li{font:500 11.5px var(--mono);color:var(--sky);border:1px solid var(--ln3);border-radius:999px;padding:3px 10px;background:rgba(125,211,252,.05)}
+.jl{display:inline-block;margin-top:12px;color:var(--mint);font:500 13px var(--mono);text-decoration:none}.jl:hover{text-decoration:underline}
+/* entrance (works with the existing tab-switch replay) */
+.log[data-kind] .jx-i,.log[data-kind] .jd-c,.log[data-kind] .jc-c{animation:jIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes jIn{from{opacity:0;transform:translateY(14px)}}
+
+/* Experience: vertical timeline */
+.jx{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
+.jx::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--mint),rgba(94,234,212,.15));transform-origin:top;animation:jLine 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes jLine{from{transform:scaleY(0)}}
+.jx-i{position:relative;display:grid;grid-template-columns:170px 1fr;gap:22px;padding:0 0 26px 40px}
+.jx-i:last-child{padding-bottom:0}
+.jx-dot{position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--mint)}
+.jx-i.now .jx-dot{background:var(--mint);box-shadow:0 0 0 0 rgba(94,234,212,.6);animation:jPulse 2s ease-out infinite}
+@keyframes jPulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.55)}70%{box-shadow:0 0 0 12px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+.jx-when{font:500 12.5px var(--mono);color:var(--mut);padding-top:4px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.jx-when em{font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#04211c;background:var(--mint);padding:2px 8px;border-radius:999px}
+.jx-card{border:1px solid var(--ln3);border-radius:14px;padding:18px 20px;background:rgba(13,36,58,.5);transition:border-color .25s,transform .25s,box-shadow .25s}
+.jx-card:hover{border-color:rgba(94,234,212,.45);transform:translateX(4px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.jx-card h3{margin:0;font:600 18px var(--head);color:var(--ink)}
+.jx-org{margin-top:3px;color:var(--mint);font-size:14px}
+.jx-card p{margin:10px 0 0;color:var(--mut);font-size:14.5px;line-height:1.6}
+.jx-card .star{display:inline-block;margin-top:10px;font:500 11px var(--mono);color:var(--amber);border:1px solid var(--amber);padding:2px 8px;border-radius:999px}
+
+/* Education: diploma cards */
+.jd{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.jd-c{position:relative;border:1px solid var(--ln3);border-radius:16px;padding:22px 24px 24px;background:linear-gradient(160deg,rgba(13,36,58,.75),rgba(7,26,44,.6));overflow:hidden;transition:border-color .25s,transform .25s}
+.jd-c::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(125,211,252,.14);border-radius:11px;pointer-events:none}
+.jd-c:hover{border-color:rgba(94,234,212,.45);transform:translateY(-3px)}
+.jd-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.jd-k{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.jd-st{display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--mono);color:var(--mint)}
+.jd-st i{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:jPulse 2s ease-out infinite}
+.jd-st.done{color:var(--mut)}
+.jd-ic{width:44px;height:44px;color:var(--mint);margin:18px 0 8px;display:block}
+.jd-c h3{margin:0;font:600 21px/1.25 var(--head);color:var(--ink)}
+.jd-org{margin-top:4px;color:var(--mint);font-size:15px}
+.jd-when{margin-top:4px;font:500 12.5px var(--mono);color:var(--mut)}
+.jd-c p{margin:12px 0 0;color:var(--mut);font-size:14.5px;line-height:1.6}
+.jd-c .star{display:inline-block;margin-top:12px;font:500 11.5px var(--mono);color:var(--amber);border:1px solid var(--amber);padding:3px 10px;border-radius:999px}
+
+/* Certificates: badge cards with a seal */
+.jc{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.jc-c{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--ln3);border-radius:14px;padding:18px;background:rgba(13,36,58,.5);transition:border-color .25s,transform .25s}
+.jc-c:hover{border-color:rgba(94,234,212,.45);transform:translateY(-3px)}
+.jc-seal{position:relative;flex:none;width:64px;height:64px;display:grid;place-items:center}
+.jc-seal svg{position:absolute;inset:0;width:100%;height:100%}
+.jc-ring{fill:none;stroke:var(--mint);stroke-width:2;stroke-dasharray:4 4;transform-origin:center;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.jc-in{fill:rgba(94,234,212,.1);stroke:rgba(94,234,212,.45);stroke-width:1}
+.jc-c:hover .jc-ring{transform:rotate(90deg)}
+.jc-seal b{position:relative;font:700 14px var(--mono);color:var(--mint);letter-spacing:.04em}
+.jc-b h3{margin:0;font:600 16.5px/1.3 var(--head);color:var(--ink)}
+.jc-org{margin-top:3px;font:500 12.5px var(--mono);color:var(--mut)}
+.jc-b p{margin:8px 0 0;color:var(--mut);font-size:14px;line-height:1.55}
+.jc-b .star{display:inline-block;margin-top:8px;font:500 11px var(--mono);color:var(--amber);border:1px solid var(--amber);padding:2px 8px;border-radius:999px}
+
+@media (max-width:700px){.jx-i{grid-template-columns:1fr;gap:8px;padding-left:34px}.jd,.jc{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.jx::before,.log[data-kind] .jx-i,.log[data-kind] .jd-c,.log[data-kind] .jc-c{animation:none}.jx-i.now .jx-dot,.jd-st i{animation:none}}
