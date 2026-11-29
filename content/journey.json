@@ -4,25 +4,47 @@
       "when": "2026 — present",
       "title": "Volunteer Data Engineer",
       "org": "St. Louis HELP",
-      "details": "Building the nonprofit's impact dashboard: a nightly pipeline from form data through Python into PostgreSQL raw, cleaned and reporting layers, scheduled with GitHub Actions, feeding a dashboard and automatic donor reports."
+      "details": "Building the nonprofit's impact dashboard: a nightly pipeline from form data through Python into PostgreSQL raw, cleaned and reporting layers, scheduled with GitHub Actions, feeding a dashboard and automatic donor reports.",
+      "points": [
+        "Built a nightly pipeline from the Jotform API through Python into Neon PostgreSQL, with raw, cleaned and reporting layers, scheduled with GitHub Actions for $0 a month.",
+        "Defined the metrics donors care about: unique people served compared with a year earlier, equipment lent and its value, and reach per 1,000 residents by ZIP code.",
+        "Removed duplicate and test entries with a one-way hashed key per person, so every total counts people, not form submissions.",
+        "Built a password-protected impact dashboard with automatic PDF donor reports.",
+        "Kept privacy first: totals only, no names or addresses, and groups smaller than 10 hidden."
+      ]
     },
     {
       "when": "present",
       "title": "GSA Representative",
       "org": "School for Professional Studies, SLU",
-      "details": "Represent graduate students, help plan programs and events, and review and vote on budgets for student organizations."
+      "details": "Represent graduate students, help plan programs and events, and review and vote on budgets for student organizations.",
+      "points": [
+        "Represent graduate students of the School for Professional Studies.",
+        "Help plan programs and events for students.",
+        "Review and vote on budgets for student organizations."
+      ]
     },
     {
       "when": "Apr 2025 — present",
       "title": "PR & Marketing Coordinator",
       "org": "Global Student Connect, SLU",
-      "details": "Plan digital campaigns and manage social channels, using Google Analytics and Hootsuite engagement data to refine content strategy."
+      "details": "Plan digital campaigns and manage social channels, using Google Analytics and Hootsuite engagement data to refine content strategy.",
+      "points": [
+        "Plan digital campaigns across the organization's social channels.",
+        "Track engagement with Google Analytics and Hootsuite.",
+        "Use the engagement data to refine the content strategy."
+      ]
     },
     {
       "when": "Feb — Mar 2025",
       "title": "Digital Strategy Intern",
       "org": "Excelerate (SLU partnership)",
-      "details": "Analyzed digital marketing practices, proposed social media and SEO improvements, and presented a campaign strategy to faculty and peers."
+      "details": "Analyzed digital marketing practices, proposed social media and SEO improvements, and presented a campaign strategy to faculty and peers.",
+      "points": [
+        "Analyzed the organization's current digital marketing practices.",
+        "Proposed social media and SEO improvements.",
+        "Presented a campaign strategy to faculty and peers."
+      ]
     }
   ],
   "education": [

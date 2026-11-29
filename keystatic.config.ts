@@ -20,6 +20,11 @@ const entry = (what: string) =>
     org: fields.text({ label: what === "certificate" ? "Issued by" : what === "education" ? "School" : "Organization", validation: { isRequired: true } }),
     details: fields.text({ label: "Details", multiline: true }),
     highlight: fields.text({ label: "Highlight (optional)", description: 'Shown as a small badge, e.g. "★ Dean\'s List 2023"' }),
+    points: fields.array(fields.text({ label: "Point", multiline: true }), {
+      label: what === "experience" ? "What I did (bullet points)" : "Bullet points (optional)",
+      description: "One task or result per point. Visitors see these when they click \"What I did\".",
+      itemLabel: (p) => p.value.slice(0, 70),
+    }),
     tags: fields.array(fields.text({ label: "Tag" }), {
       label: what === "education" ? "Key courses (optional)" : what === "certificate" ? "Skills covered (optional)" : "Tools and skills (optional)",
       itemLabel: (p) => p.value,
