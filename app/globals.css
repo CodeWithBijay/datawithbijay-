@@ -1354,3 +1354,64 @@ body.pm-on{overflow:hidden}
 .jx-pts.open li{animation:jPt .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.08s + var(--k,0)*60ms)}
 @keyframes jPt{from{opacity:0;transform:translateX(-8px)}}
 @media (prefers-reduced-motion:reduce){.jx-pts{transition:none}.jx-pts.open li{animation:none}}
+
+/* ---------- Tools: live data pipeline ---------- */
+.pl{margin-top:8px}
+.pl-lanes{display:grid;grid-template-columns:4fr 3fr;gap:14px;margin-bottom:14px}
+.pl-lane{font:500 12px var(--mono);color:var(--dim);padding:0 0 10px;border-bottom:1px dashed var(--ln3);position:relative}
+.pl-lane b{color:var(--mint);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
+.pl-lane.a b{color:var(--sky)}
+.pl-lane::after{content:"";position:absolute;bottom:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.pl-lane.a::after{background:var(--sky)}
+.pl-wrap{position:relative}
+/* the pipe: a line through the middle of the stage circles, with data dots flowing along it */
+.pl-line{position:absolute;left:calc(100%/14);right:calc(100%/14);top:31px;height:2px;background:linear-gradient(90deg,var(--mint) 0 57%,var(--sky) 57% 100%);opacity:.35;border-radius:2px}
+.pl-line i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px 2px rgba(94,234,212,.6);animation:plFlow 5.2s linear infinite;opacity:0}
+.pl-line i:nth-child(2){animation-delay:1.3s}.pl-line i:nth-child(3){animation-delay:2.6s}.pl-line i:nth-child(4){animation-delay:3.9s}
+@keyframes plFlow{0%{left:0;opacity:0}5%{opacity:1}55%{background:var(--mint)}60%{background:var(--sky);box-shadow:0 0 10px 2px rgba(125,211,252,.6)}95%{opacity:1}100%{left:100%;opacity:0;background:var(--sky)}}
+.pl-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;position:relative}
+.pl-btn{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 4px 14px;background:none;border:0;color:inherit;cursor:pointer;font:inherit;border-radius:14px}
+.pl-btn:focus{outline:none}.pl-btn:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.pl-dot{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ln3);color:var(--mut);position:relative;transition:border-color .3s,color .3s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.pl-dot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pl-num{font:500 11px var(--mono);color:var(--dim);margin-top:4px}
+.pl-name{font:600 15.5px var(--head);color:var(--ink)}
+.pl-cnt{font:500 11.5px var(--mono);color:var(--dim)}
+.pl-n.past .pl-dot{border-color:rgba(94,234,212,.45);color:var(--mint)}
+.pl-n.a.past .pl-dot{border-color:rgba(125,211,252,.45);color:var(--sky)}
+.pl-n.on .pl-dot{border-color:var(--mint);color:#04211c;background:var(--mint);transform:scale(1.12);box-shadow:0 0 0 6px rgba(94,234,212,.12),0 0 28px rgba(94,234,212,.35)}
+.pl-n.a.on .pl-dot{border-color:var(--sky);background:var(--sky);box-shadow:0 0 0 6px rgba(125,211,252,.12),0 0 28px rgba(125,211,252,.35)}
+.pl-n.on .pl-num{color:var(--mint)}.pl-n.a.on .pl-num{color:var(--sky)}
+.pl-btn:hover .pl-dot{border-color:var(--mint);color:var(--mint)}
+.pl-n.on .pl-btn:hover .pl-dot{color:#04211c}
+.pl-info{display:none}
+/* details for the active stage */
+.pl-panel{margin-top:14px;border:1px solid var(--ln3);border-radius:16px;padding:20px 22px;background:rgba(13,36,58,.5);min-height:112px}
+.pl-ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px}
+.pl-pn{font:600 12px var(--mono);color:var(--mint)}
+.pl-ph b{font:600 20px var(--head);color:var(--ink)}
+.pl-ph span:last-child{color:var(--mut);font-size:15px}
+.pl-panel ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+.pl-panel li{font:500 13px var(--mono);color:var(--ink);padding:6px 13px;border-radius:999px;border:1px solid rgba(94,234,212,.35);background:rgba(94,234,212,.07)}
+.pl-panel.go .pl-ph,.pl-panel.go li{animation:plIn .45s cubic-bezier(.2,.8,.2,1) both}
+.pl-panel.go li:nth-child(1){animation-delay:.05s}.pl-panel.go li:nth-child(2){animation-delay:.1s}.pl-panel.go li:nth-child(3){animation-delay:.15s}.pl-panel.go li:nth-child(4){animation-delay:.2s}.pl-panel.go li:nth-child(5){animation-delay:.25s}
+@keyframes plIn{from{opacity:0;transform:translateY(8px)}}
+/* phones: the pipe runs downward and every stage shows its own tools */
+@media (max-width:760px){
+  .pl-lanes,.pl-panel{display:none}
+  .pl-line{left:30px;right:auto;top:30px;bottom:30px;width:2px;height:auto;background:linear-gradient(var(--mint) 0 57%,var(--sky) 57% 100%)}
+  .pl-line i{animation-name:plFlowV;left:-3px}
+  @keyframes plFlowV{0%{top:0;opacity:0}5%{opacity:1}95%{opacity:1}100%{top:100%;opacity:0}}
+  .pl-track{grid-template-columns:1fr;gap:6px}
+  .pl-n{display:grid;grid-template-columns:62px 1fr;column-gap:16px}
+  .pl-btn{display:contents}
+  .pl-dot{grid-row:span 2;transform:none!important}
+  .pl-num{display:none}
+  .pl-name{align-self:end;text-align:left}
+  .pl-cnt{display:none}
+  .pl-info{display:block;grid-column:2;padding-bottom:14px}
+  .pl-info p{margin:2px 0 8px;color:var(--mut);font-size:14px}
+  .pl-info ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+  .pl-info li{font:500 12px var(--mono);color:var(--ink);padding:4px 10px;border-radius:999px;border:1px solid var(--ln3)}
+}
+@media (prefers-reduced-motion:reduce){.pl-line i{display:none}.pl-panel.go .pl-ph,.pl-panel.go li{animation:none}}
