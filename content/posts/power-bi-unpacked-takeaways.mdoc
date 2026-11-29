@@ -1,0 +1,41 @@
+---
+title: 'Power BI Unpacked: what I learned from reverse engineering a dashboard'
+date: 2026-11-21
+draft: true
+summary: >-
+  Takeaways from the Saint Louis Microsoft Fabric & Power BI Meetup: keep Power
+  Query light, treat business logic like code, invest in the semantic model,
+  and a clean pattern for metadata-driven ingestion in Fabric.
+topic: Analytics
+tags:
+  - Power BI
+  - Microsoft Fabric
+  - DAX
+  - Community
+---
+I attended "Power BI Unpacked: Reverse Engineering a Dashboard" at the Saint Louis Microsoft Fabric & Power BI Meetup, and it was one of the most practical sessions I have been to this year. The idea was simple: sometimes the best way to learn how to build something is to take it apart.
+
+## The main talk
+
+Manasa Savanur led the main session. She comes from a finance background and works in banking, and she shared her journey openly, including how she learned DAX with the help of AI. It was a good reminder that growth does not require knowing everything upfront. It requires curiosity and a willingness to start.
+
+My key takeaways:
+
+- **Keep Power Query light.** If a query grows beyond about 15 steps, the cleaning probably belongs upstream in SQL or Python. Power BI works best for modeling and visualization.
+- **Treat business logic like code.** Keeping it in GitHub with pull requests makes changes visible, reviewable and much safer for the whole team.
+- **Invest in the semantic model.** Well-designed relationships between fact and lookup tables are what make filters and insights work reliably across a report.
+- **Use AI with context.** Microsoft's Copilot DAX skill reads your model before writing measures and follows best practices, which is far more reliable than asking a general chatbot.
+- **Learn from the community.** The Power BI gallery has downloadable contest reports. Opening them up and checking the selection pane, bookmarks and measures is a great way to see what is possible.
+- **Design for your audience.** In industries like banking, reports often end up as PDFs or Excel exports, so plan for how people will actually consume them.
+
+## Lightning talk: metadata-driven ingestion in Fabric
+
+Nicholas Leonhard followed with a talk on metadata-driven ingestion in Microsoft Fabric. Data from Slate CRM and Salesforce arrives securely through SFTP, and a single static pipeline, driven by a versioned config file, uses Lookup, Copy and Notebook activities with a watermark value to load only new or changed data into a Lakehouse.
+
+Adding a new source becomes a configuration change instead of a new build. It is a clean, scalable approach, and one I am already thinking about applying to my own raw, cleaned and reporting layers.
+
+## Why I keep going back
+
+Every meetup brings practical ideas, thoughtful conversations and people who are genuinely happy to share what they know. Thank you to Chris Cusumano and the organizers for building such a welcoming community, and to Manasa and Nicholas for sharing their work so generously.
+
+If you work with data in the St. Louis area, I highly recommend joining.

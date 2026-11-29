@@ -38,7 +38,7 @@ const ARTICLE = {
 export default function Page() {
   return (
     <>
-      <Site />
+      <Site page="blog" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ARTICLE) }} />
     </>
   );

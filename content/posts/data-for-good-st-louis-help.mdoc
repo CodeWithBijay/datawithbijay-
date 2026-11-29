@@ -1,0 +1,46 @@
+---
+title: 'Data for good: a volunteer night with St. Louis HELP'
+date: 2026-11-07
+draft: true
+summary: >-
+  How a group of volunteers helped a nonprofit that lends donated medical
+  equipment think about clean counts, donor metrics, duplicate data and
+  privacy, and the $0 nightly pipeline I am building for them.
+topic: Data engineering
+tags:
+  - Data for good
+  - Nonprofit
+  - PostgreSQL
+  - GitHub Actions
+---
+I joined a group of volunteers at the Code 'Til Dawn Nonprofit Project Night to help [St. Louis HELP](https://www.stlhelp.org), a nonprofit that lends donated medical equipment free of charge to people across St. Louis. Here is what we worked on together.
+
+## Count the data that matters most
+
+Count unique people served, not form submissions. Age, veteran status, children, county, pickup site and equipment type are all built on top of that one clean count.
+
+## Metrics donors care about
+
+People served compared with the same dates a year earlier, equipment lent and its value, household income, why insurance did not cover it, reach per 1,000 residents by ZIP code, and the cost and value of each delivery and pickup trip.
+
+## The data infrastructure
+
+Raw, cleaned and reporting layers. My pipeline runs nightly for $0: Jotform API → Python → Neon Postgres → GitHub Actions → a password-protected dashboard on Cloudflare Pages, with automatic PDF reports. You can read more in the [case study](/work/help).
+
+## Better forms, cleaner data
+
+Forms were often copied and edited to add funder fields, so the same question was asked many different ways. We discussed one consolidated request form with consistent wording, fixed answer choices, and a clear item type and pickup location.
+
+## Handling duplicates
+
+A one-way hashed key per person, removing same-day repeats and test entries, and avoiding double counts in item tables.
+
+## Features that add value
+
+Census population and income by ZIP code, travel distance to pickup sites, donation weights for an environmental view, and a page that checks every total against the source forms.
+
+## Privacy throughout
+
+Totals only, no names or addresses, and any group smaller than 10 is hidden.
+
+I am still building the impact dashboard from their form data and will share more as it comes together. Thank you to Katy Dowd for the warm welcome, to the whole team for their ideas and time, and to Emily Hemingway and TechSTL for bringing volunteers and nonprofits together.

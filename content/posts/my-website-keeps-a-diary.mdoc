@@ -1,0 +1,42 @@
+---
+title: 'My website keeps a diary: the nightly pipeline behind this portfolio'
+date: 2026-11-26
+draft: true
+summary: >-
+  Every night, a small data pipeline turns this site's raw page views into clean
+  reporting tables and a public stats page. Here is how it works and what
+  building it taught me.
+topic: Data engineering
+tags:
+  - PostgreSQL
+  - GitHub Actions
+  - SQL
+  - Analytics engineering
+---
+Every night while I sleep, my website quietly writes down what happened that day.
+
+Most portfolios say "I can build data pipelines." This one runs one every single night, and you can see the result live on the [stats page](/stats).
+
+## How it works
+
+**1. A visit becomes a tiny event.** When someone opens a page, the site logs one small row in PostgreSQL: which page, which website sent them, their country and device type. There are no cookies and no names, and nobody is tracked around the internet.
+
+**2. Midnight comes around.** A GitHub Actions job wakes up and runs SQL that turns the messy raw events into clean reporting tables: daily traffic, top pages and where visitors come from.
+
+**3. The job writes its own note.** Every run records when it started, how many rows it processed and whether it succeeded, so I can tell at a glance if something went wrong.
+
+**4. The next morning.** The public dashboard reads only the clean tables and tells the story of the day.
+
+Raw → clean → reporting → dashboard. It is the same pattern I use on real projects, just shrunk down to fit a portfolio.
+
+## What building it taught me
+
+**Time zones are sneaky.** My first version counted days in UTC, so a 9 PM visit in St. Louis landed on "tomorrow". Decide which clock your business runs on before you count anything.
+
+**Dashboards should read clean tables, never raw ones.** It is faster, simpler and leaves far fewer surprises when the raw data changes shape.
+
+**Privacy works best as a design choice from day one.** The site stores no IP addresses, and raw events are deleted after 90 days. It is much easier to build that in than to bolt it on later.
+
+## See it live
+
+The [stats page](/stats) updates every morning. If your team needs someone who builds the pipeline and finds the insight, I would love to [hear from you](/contact).

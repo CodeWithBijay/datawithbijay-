@@ -7,8 +7,9 @@ export default function PwaRegister() {
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    // reload only after the visitor clicked "Refresh" (not when the worker takes control on a first visit)
     let reloading = false;
-    const onChange = () => { if (!reloading) { reloading = true; location.reload(); } };
+    const onChange = () => { if ((window as unknown as { __swRefresh?: boolean }).__swRefresh && !reloading) { reloading = true; location.reload(); } };
     navigator.serviceWorker.addEventListener("controllerchange", onChange);
 
     navigator.serviceWorker.register("/sw.js", { scope: "/" }).then((reg) => {
@@ -36,7 +37,7 @@ export default function PwaRegister() {
     <div className="pwa-up" role="status" aria-live="polite">
       <span className="pwa-dot" aria-hidden="true" />
       <span>A new version of the site is ready</span>
-      <button type="button" onClick={() => waiting.postMessage("SKIP_WAITING")}>Refresh</button>
+      <button type="button" onClick={() => { (window as unknown as { __swRefresh?: boolean }).__swRefresh = true; waiting.postMessage("SKIP_WAITING"); }}>Refresh</button>
       <button type="button" className="pwa-x" aria-label="Dismiss" onClick={() => setWaiting(null)}>×</button>
     </div>
   );

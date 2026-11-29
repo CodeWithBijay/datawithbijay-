@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: TITLE,
   description: DESC,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "Bijay Paudel · Field notes" }] } },
   applicationName: "Bijay Paudel",
   appleWebApp: { capable: true, title: "Bijay Paudel", statusBarStyle: "black-translucent" },
   authors: [{ name: "Bijay Paudel", url: SITE }],

@@ -70,9 +70,20 @@ export async function getUpdates(posts?: PostCard[]): Promise<Update[]> {
   return items.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
 }
 
+export type Testimonial = { name: string; quote: string; role: string; relation: string; link: string };
+
+/** Testimonials (hidden ones left out), in the order you chose. */
+export async function getTestimonials(): Promise<Testimonial[]> {
+  const all = await reader.collections.testimonials.all();
+  return all
+    .filter(({ entry: e }) => !e.hidden && e.quote)
+    .sort((a, b) => (a.entry.order ?? 10) - (b.entry.order ?? 10))
+    .map(({ entry: e }) => ({ name: e.name, quote: e.quote, role: e.role, relation: e.relation || "", link: e.link || "" }));
+}
+
 /** Everything the one-page site needs, handed to the browser as JSON. */
 export async function siteData() {
   const [projects, posts, journey] = await Promise.all([getProjects(), getPosts(), getJourney()]);
-  const updates = await getUpdates(posts);
-  return { projects, posts, journey, updates };
+  const [updates, testimonials] = await Promise.all([getUpdates(posts), getTestimonials()]);
+  return { projects, posts, journey, updates, testimonials };
 }

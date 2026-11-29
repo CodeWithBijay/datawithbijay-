@@ -3,14 +3,26 @@
 import SiteClient from "./SiteClient";
 import { siteData } from "@/lib/content";
 
-export default async function Site() {
+// Runs while the page is still loading (before the big script), so the right section is visible straight away
+// instead of waiting for JavaScript. Also skips the intro animation for people who've already seen it this visit.
+const BOOT = `(function(){try{
+var s=location.pathname.replace(/\\/+$/,'').split('/')[1]||'home';if(s==='writing')s='blog';
+var ids=['home','about','stack','work','activity','journey','blog','contact'];if(ids.indexOf(s)<0)s='home';
+document.body.dataset.page=s;var pg=document.querySelectorAll('.pg');for(var i=0;i<pg.length;i++){if(s==='home'||pg[i].id===s)pg[i].classList.add('on')}
+if(sessionStorage.getItem('ldr-seen')){var l=document.getElementById('ldr');if(l)l.remove()}
+}catch(e){}})()`;
+
+export default async function Site({ page = "home" }: { page?: string }) {
   const data = await siteData();
   // "<" is escaped so text inside the content can never close the script tag
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   return (
     <>
+      {/* show the right section from the very first paint, before any JavaScript runs */}
+      <style dangerouslySetInnerHTML={{ __html: page === "home" ? "#site:not(.ready) .pg{display:block}" : `#site:not(.ready) #${page}.pg{display:block}` }} />
       <script id="cms-data" type="application/json" dangerouslySetInnerHTML={{ __html: json }} />
       <SiteClient />
+      <script dangerouslySetInnerHTML={{ __html: BOOT }} />
     </>
   );
 }

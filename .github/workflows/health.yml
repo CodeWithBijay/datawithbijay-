@@ -1,0 +1,42 @@
+# Daily health check for bijay-paudel.com.np.
+# If anything is broken, this run fails, and GitHub emails you about the failed run
+# (GitHub → Settings → Notifications → Actions: "Send notifications for failed workflows only" is on by default).
+name: Site health check
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # every day at 13:17 UTC (7:17 AM in St. Louis, 8:17 AM in summer)
+  workflow_dispatch: {}      # lets you run it by hand from the Actions tab
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the pages people visit
+        run: |
+          set -e
+          fail=0
+          for path in / /work /journey /writing /contact /resume.pdf /sitemap.xml /robots.txt; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -L "https://www.bijay-paudel.com.np$path")
+            echo "$path → $code"
+            if [ "$code" != "200" ]; then fail=1; fi
+          done
+          if [ $fail = 1 ]; then echo "::error::A page did not load (see the list above)"; exit 1; fi
+
+      - name: Check the database, contact form email, Tally, admin login and nightly stats
+        run: |
+          body=$(curl -s --max-time 20 -w "\n%{http_code}" "https://www.bijay-paudel.com.np/api/health")
+          code=$(echo "$body" | tail -n1); json=$(echo "$body" | head -n -1)
+          echo "$json"
+          if [ "$code" != "200" ]; then
+            echo "::error::Something needs attention: $(echo "$json" | grep -o '"failed":\[[^]]*\]')"
+            exit 1
+          fi
+
+      - name: Check the SSL certificate is not about to expire
+        run: |
+          end=$(echo | openssl s_client -servername www.bijay-paudel.com.np -connect www.bijay-paudel.com.np:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+          echo "Certificate expires in $days days ($end)"
+          if [ "$days" -lt 14 ]; then echo "::error::SSL certificate expires in $days days"; exit 1; fi

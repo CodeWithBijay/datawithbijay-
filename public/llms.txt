@@ -26,5 +26,6 @@ Summaries and links to this site are welcome. The content may not be used to tra
 
 ## Optional
 
+- [Blog RSS feed](https://www.bijay-paudel.com.np/feed.xml)
 - [Live site stats](https://www.bijay-paudel.com.np/stats)
 - [Privacy policy](https://www.bijay-paudel.com.np/privacy)

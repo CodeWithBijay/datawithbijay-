@@ -33,7 +33,7 @@ export default config({
           h("rect", { width: 26, height: 26, rx: 7, fill: "#5eead4" }),
           h("text", { x: 13, y: 17.5, textAnchor: "middle", fontFamily: "Space Grotesk, Inter, sans-serif", fontWeight: 700, fontSize: 12, fill: "#04211c" }, "BP")),
     },
-    navigation: { Content: ["projects", "posts", "updates"], About: ["journey"] },
+    navigation: { Content: ["projects", "posts", "updates"], About: ["journey", "testimonials"] },
   },
 
   collections: {
@@ -92,6 +92,24 @@ export default config({
           label: "Post",
           options: { image: { directory: "public/images/posts", publicPath: "/images/posts/" } },
         }),
+      },
+    }),
+
+    // Kind words from people you've worked with. The section stays hidden on the site until there is at least one.
+    testimonials: collection({
+      label: "Testimonials",
+      path: "content/testimonials/*",
+      slugField: "name",
+      format: "json",
+      columns: ["name", "role"],
+      schema: {
+        name: fields.slug({ name: { label: "Their name", validation: { isRequired: true } }, slug: { label: "File name" } }),
+        quote: fields.text({ label: "What they said", description: "Their own words. Ask them first, and keep it to 2 to 4 sentences.", multiline: true, validation: { isRequired: true, length: { max: 500 } } }),
+        role: fields.text({ label: "Their role", description: 'e.g. "Executive Director, St. Louis HELP" or "Professor, Saint Louis University"', validation: { isRequired: true } }),
+        relation: fields.text({ label: "How you know them", description: 'Optional, e.g. "Supervised my volunteer data work"' }),
+        link: fields.url({ label: "Link to their LinkedIn or the original recommendation (optional)" }),
+        order: fields.integer({ label: "Order", description: "Lower numbers show first", defaultValue: 10 }),
+        hidden: fields.checkbox({ label: "Hide from the site", defaultValue: false }),
       },
     }),
 

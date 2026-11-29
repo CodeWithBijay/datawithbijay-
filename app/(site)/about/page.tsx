@@ -4,5 +4,5 @@ import { meta } from "@/lib/pages";
 export const metadata = meta("/about");
 
 export default function Page() {
-  return <Site />;
+  return <Site page="about" />;
 }
