@@ -1,8 +1,8 @@
-import Site from "@/components/Site";
 import { meta } from "@/lib/pages";
+import { CasePage } from "@/lib/casePage";
 
 export const metadata = meta("/work/help");
 
 export default function Page() {
-  return <Site page="work" />;
+  return <CasePage slug="help" />;
 }

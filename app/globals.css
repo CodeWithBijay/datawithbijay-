@@ -1234,3 +1234,11 @@ body.pm-on{overflow:hidden}
 @keyframes pmSpin{to{transform:rotate(360deg)}}
 @media (max-width:700px){.pm{padding:0}.pm-win{height:100%;border-radius:0;border:0}.pm-rp{padding-top:60px}}
 @media (prefers-reduced-motion:reduce){.pm-win,.pm-bg{transition:none}}
+
+/* ---------- Case study in the reading layout ---------- */
+.rp-st{color:var(--mint)}.rp-st.wip{color:var(--amber,#fbbf24)}
+.rp-ctx{margin:-6px 0 14px;color:var(--dim);font:500 13px var(--mono)}
+.rp-links{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.rp-kpis{margin:30px 0 0}
+.rp-kpis .kpis{margin:0}
+.rp-case .rp-head{max-width:900px}
