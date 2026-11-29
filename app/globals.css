@@ -1200,3 +1200,9 @@ body[data-page=home] #blog .post.top .stk{display:none}
 @media (max-width:1199px){.side-mail{display:none}}
 @media print{.side-mail{display:none}}
 @media (prefers-reduced-motion:reduce){.side-mail{animation:none}}
+
+/* ---------- Writing page filter ---------- */
+.bf{margin:0 0 22px}
+.bf[hidden]{display:none}
+body[data-page=home] .bf,body[data-page=home] #bfEmpty{display:none}
+.post.bf-off{display:none}
