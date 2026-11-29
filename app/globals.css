@@ -1242,3 +1242,22 @@ body.pm-on{overflow:hidden}
 .rp-kpis{margin:30px 0 0}
 .rp-kpis .kpis{margin:0}
 .rp-case .rp-head{max-width:900px}
+
+/* ---------- Pop-up: grow out of the clicked card, then reveal the content line by line ---------- */
+.pm.grow .pm-win{opacity:1;transform:none;transition:none}
+.pm-src{opacity:.25;transition:opacity .2s}
+.pm-scroll{transition:opacity .15s}
+.pm-reveal .rp-head>*,.pm-reveal .rp-kpis,.pm-reveal .rp-grid,.pm-reveal .rp-foot{animation:pmUp .55s cubic-bezier(.2,.8,.2,1) both}
+.pm-reveal .rp-head>*:nth-child(1){animation-delay:.18s}
+.pm-reveal .rp-head>*:nth-child(2){animation-delay:.24s}
+.pm-reveal .rp-head>*:nth-child(3){animation-delay:.30s}
+.pm-reveal .rp-head>*:nth-child(4){animation-delay:.36s}
+.pm-reveal .rp-head>*:nth-child(5){animation-delay:.42s}
+.pm-reveal .rp-head>*:nth-child(6){animation-delay:.48s}
+.pm-reveal .rp-kpis{animation-delay:.5s}
+.pm-reveal .rp-grid{animation-delay:.56s}
+.pm-reveal .rp-foot{animation-delay:.6s}
+.pm-reveal .rp-toc{animation:pmFade .6s .75s both}
+@keyframes pmUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes pmFade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pm-reveal *{animation:none!important}}
