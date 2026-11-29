@@ -1272,21 +1272,25 @@ body.pm-on{overflow:hidden}
 .log[data-kind] .jx-i,.log[data-kind] .jd-c,.log[data-kind] .jc-c{animation:jIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
 @keyframes jIn{from{opacity:0;transform:translateY(14px)}}
 
-/* Experience: vertical timeline */
-.jx{list-style:none;margin:0;padding:0 0 0 4px;position:relative}
-.jx::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--mint),rgba(94,234,212,.15));transform-origin:top;animation:jLine 1s cubic-bezier(.2,.8,.2,1) both}
+/* Experience: vertical timeline (dates sit inside each card, dot lines up with the card's title) */
+.jx{list-style:none;margin:0;padding:0;position:relative}
+.jx::before{content:"";position:absolute;left:9px;top:26px;bottom:26px;width:2px;background:linear-gradient(var(--mint),rgba(94,234,212,.12));transform-origin:top;animation:jLine 1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes jLine{from{transform:scaleY(0)}}
-.jx-i{position:relative;display:grid;grid-template-columns:170px 1fr;gap:22px;padding:0 0 26px 40px}
+.jx-i{position:relative;padding:0 0 16px 38px}
 .jx-i:last-child{padding-bottom:0}
-.jx-dot{position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--mint)}
-.jx-i.now .jx-dot{background:var(--mint);box-shadow:0 0 0 0 rgba(94,234,212,.6);animation:jPulse 2s ease-out infinite}
-@keyframes jPulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.55)}70%{box-shadow:0 0 0 12px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
-.jx-when{font:500 12.5px var(--mono);color:var(--mut);padding-top:4px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.jx-when em{font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#04211c;background:var(--mint);padding:2px 8px;border-radius:999px}
-.jx-card{border:1px solid var(--ln3);border-radius:14px;padding:18px 20px;background:rgba(13,36,58,.5);transition:border-color .25s,transform .25s,box-shadow .25s}
+.jx-dot{position:absolute;left:2px;top:21px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--mint);z-index:1}
+.jx-i.now .jx-dot{background:var(--mint);animation:jPulse 2s ease-out infinite}
+.jx-i::after{content:"";position:absolute;left:18px;top:28px;width:20px;height:2px;background:linear-gradient(90deg,var(--mint),rgba(94,234,212,.2))}
+.jx-i:not(.now)::after{opacity:.45}
+@keyframes jPulse{0%{box-shadow:0 0 0 0 rgba(94,234,212,.55)}70%{box-shadow:0 0 0 10px rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+.jx-card{border:1px solid var(--ln3);border-radius:14px;padding:16px 20px 18px;background:rgba(13,36,58,.5);transition:border-color .25s,transform .25s,box-shadow .25s}
 .jx-card:hover{border-color:rgba(94,234,212,.45);transform:translateX(4px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.jx-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .jx-card h3{margin:0;font:600 18px var(--head);color:var(--ink)}
 .jx-org{margin-top:3px;color:var(--mint);font-size:14px}
+.jx-when{flex:none;display:flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--mut);padding-top:3px;white-space:nowrap}
+.jx-when span{border:1px solid var(--ln3);border-radius:999px;padding:3px 10px}
+.jx-when em{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#04211c;background:var(--mint);padding:3px 8px;border-radius:999px}
 .jx-card p{margin:10px 0 0;color:var(--mut);font-size:14.5px;line-height:1.6}
 .jx-card .star{display:inline-block;margin-top:10px;font:500 11px var(--mono);color:var(--amber);border:1px solid var(--amber);padding:2px 8px;border-radius:999px}
 
@@ -1322,5 +1326,13 @@ body.pm-on{overflow:hidden}
 .jc-b p{margin:8px 0 0;color:var(--mut);font-size:14px;line-height:1.55}
 .jc-b .star{display:inline-block;margin-top:8px;font:500 11px var(--mono);color:var(--amber);border:1px solid var(--amber);padding:2px 8px;border-radius:999px}
 
-@media (max-width:700px){.jx-i{grid-template-columns:1fr;gap:8px;padding-left:34px}.jd,.jc{grid-template-columns:1fr}}
+@media (max-width:700px){.jx-hd{flex-direction:column;gap:8px}.jd,.jc{grid-template-columns:1fr}.tabs button{padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){.jx::before,.log[data-kind] .jx-i,.log[data-kind] .jd-c,.log[data-kind] .jc-c{animation:none}.jx-i.now .jx-dot,.jd-st i{animation:none}}
+
+/* Journey tabs: rounded segmented control (matches the menu bar) */
+.tabs{border-radius:999px;padding:4px;gap:2px;background:rgba(13,36,58,.6);border:1px solid var(--ln3)}
+.tabs button{border:0!important;border-radius:999px;padding:9px 18px;transition:background .25s,color .25s}
+.tabs button:hover:not(.on){color:var(--ink);background:rgba(125,211,252,.06)}
+.tabs button:focus{outline:none}
+.tabs button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media (max-width:520px){.tabs{display:flex;width:100%}.tabs button{flex:1;padding:8px 6px;font-size:10.5px;letter-spacing:.04em}}
