@@ -7,7 +7,7 @@ import config from "@/keystatic.config";
 const reader = createReader(process.cwd(), config);
 
 export type Project = {
-  id: string; title: string; summary: string; types: string[]; tools: string[]; org: string;
+  id: string; title: string; summary: string; result: string; types: string[]; tools: string[]; org: string;
   year: number; status: string; featured: boolean; links: { caseStudy?: string; code?: string; live?: string };
 };
 export type PostCard = { slug: string; title: string; date: string; summary: string; topic: string; tags: string[]; cover: string | null; minutes: number };
@@ -24,7 +24,7 @@ export async function getProjects(): Promise<Project[]> {
   const all = await reader.collections.projects.all();
   return all
     .map(({ slug, entry: e }) => ({
-      id: slug, title: e.title, summary: e.summary, types: [...e.types], tools: [...e.tools].filter(Boolean), org: e.org, year: e.year ?? 0,
+      id: slug, title: e.title, summary: e.summary, result: e.result || "", types: [...e.types], tools: [...e.tools].filter(Boolean), org: e.org, year: e.year ?? 0,
       status: e.status, featured: e.featured,
       links: { caseStudy: e.links.caseStudy || undefined, code: e.links.code || undefined, live: e.links.live || undefined },
     }))

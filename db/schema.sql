@@ -29,12 +29,23 @@ CREATE TABLE IF NOT EXISTS raw.chat_questions (
 );
 CREATE INDEX IF NOT EXISTS chat_questions_ts_idx ON raw.chat_questions (ts);
 
+-- clicks that matter: email, LinkedIn, GitHub, résumé, contact form sent (kind only, nothing typed)
+CREATE TABLE IF NOT EXISTS raw.clicks (
+  id         bigserial PRIMARY KEY,
+  ts         timestamptz NOT NULL DEFAULT now(),
+  kind       text NOT NULL,
+  path       text,
+  visitor_id text
+);
+CREATE INDEX IF NOT EXISTS clicks_ts_idx ON raw.clicks (ts);
+
 CREATE TABLE IF NOT EXISTS reporting.daily_traffic   (day date PRIMARY KEY, views int NOT NULL, visitors int NOT NULL);
 CREATE TABLE IF NOT EXISTS reporting.daily_pages     (day date, path text,    views int NOT NULL, visitors int NOT NULL, PRIMARY KEY (day, path));
 CREATE TABLE IF NOT EXISTS reporting.daily_sources   (day date, source text,  visits int NOT NULL, PRIMARY KEY (day, source));
 CREATE TABLE IF NOT EXISTS reporting.daily_countries (day date, country text, visitors int NOT NULL, PRIMARY KEY (day, country));
 CREATE TABLE IF NOT EXISTS reporting.daily_devices   (day date, device text,  visitors int NOT NULL, PRIMARY KEY (day, device));
 CREATE TABLE IF NOT EXISTS reporting.daily_topics    (day date, topic text,   questions int NOT NULL, PRIMARY KEY (day, topic));
+CREATE TABLE IF NOT EXISTS reporting.daily_clicks    (day date, kind text,    clicks int NOT NULL, visitors int NOT NULL, PRIMARY KEY (day, kind));
 
 CREATE TABLE IF NOT EXISTS ops.pipeline_runs (
   id          bigserial PRIMARY KEY,

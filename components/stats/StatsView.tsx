@@ -56,7 +56,7 @@ function Flow({ d }: { d: StatsData }) {
     ["/api/track", "Next.js on Vercel", "no cookies"],
     ["raw.pageviews", "Neon Postgres", `${fmt(d.since.total)} rows`],
     ["rollup.sql", "GitHub Actions · 2:15 AM CT", last ? (last.status === "success" ? `✓ ${fmt(last.raw_rows)} rows last run` : `last run: ${last.status}`) : "first run tonight"],
-    ["reporting.*", "6 tables", `${fmt(d.reportingRows)} rows`],
+    ["reporting.*", "7 tables", `${fmt(d.reportingRows)} rows`],
     ["/stats", "this page", "you are here"],
   ];
   return (
@@ -174,6 +174,23 @@ function Bubbles({ rows }: { rows: Kv[] }) {
   );
 }
 
+const CLICK_NAMES: Record<string, string> = { email: "Email link", linkedin: "LinkedIn", github: "GitHub", resume: "Résumé", contact_form: "Contact form sent", booking: "Booked a call" };
+
+function Clicks({ rows, visitors }: { rows: StatsData["clicks"]; visitors: number }) {
+  const total = rows.reduce((a, r) => a + r.v, 0);
+  const contact = rows.filter((r) => ["email", "contact_form", "linkedin", "booking"].includes(r.k)).reduce((a, r) => a + r.v, 0);
+  return (
+    <div className="ck">
+      <div className="ck-big">
+        <b data-count={contact}>{fmt(contact)}</b>
+        <span>contact clicks</span>
+        <small>{visitors && contact ? `about ${Math.max(1, Math.round((contact / visitors) * 100))}% of visitors reached out` : total ? "" : "Counting starts now"}</small>
+      </div>
+      {total ? <Bars rows={rows} name={(k) => CLICK_NAMES[k] || k} /> : <p className="st-empty">No clicks yet. Email, LinkedIn, GitHub and résumé clicks show up here.</p>}
+    </div>
+  );
+}
+
 export default function StatsView({ d }: { d: StatsData }) {
   const s30 = d.series.slice(-30);
   const run = d.runs[0];
@@ -199,6 +216,8 @@ export default function StatsView({ d }: { d: StatsData }) {
         <div className="st-box"><div className="st-h"><span>DEVICES</span><span>daily_devices</span></div><Donut rows={d.devices} /></div>
         <div className="st-box"><div className="st-h"><span>PIPELINE HEALTH · LAST 30 RUNS</span><span>ops.pipeline_runs</span></div><Health runs={d.runs} /></div>
       </div>
+
+      <div className="st-box"><div className="st-h"><span>WHAT VISITORS DO NEXT · 30 DAYS</span><span>daily_clicks</span></div><Clicks rows={d.clicks} visitors={d.kpi.u} /><p className="st-note">Only the kind of link is saved (email, LinkedIn, GitHub, résumé, contact form), never what anyone typed.</p></div>
 
       <div className="st-box"><div className="st-h"><span>FIG. S3 · WHEN PEOPLE VISIT · 30 DAYS · CENTRAL TIME</span><span>raw.pageviews</span></div><Heatmap cells={d.heat} /></div>
 

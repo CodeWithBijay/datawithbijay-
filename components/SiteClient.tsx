@@ -1,8 +1,7 @@
 "use client";
-// Renders the Blueprint page and starts its behaviour once in the browser.
-// lib/site.js reads the address (/work, /blog/llm-layers, /resume …) to decide what to show.
+// Starts the Blueprint page's behaviour once in the browser. The page markup itself is rendered on the
+// server (components/Site.tsx), so it isn't shipped a second time inside the JavaScript.
 import { useEffect } from "react";
-import markup from "./markup";
 import init from "@/lib/site";
 
 let started = false;
@@ -13,5 +12,5 @@ export default function SiteClient() {
     started = true;
     init();
   }, []);
-  return <div id="site" dangerouslySetInnerHTML={{ __html: markup }} />;
+  return null;
 }

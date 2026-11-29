@@ -15,6 +15,9 @@ GRANT USAGE ON SCHEMA raw, reporting, ops TO site_app;
 -- visit counter (/api/track) and the live numbers on /stats
 GRANT INSERT, SELECT ON raw.pageviews TO site_app;
 
+-- contact clicks (kind only) and today's live count on /stats
+GRANT INSERT, SELECT ON raw.clicks TO site_app;
+
 -- what visitors ask Tally (topic and length only)
 GRANT INSERT ON raw.chat_questions TO site_app;
 

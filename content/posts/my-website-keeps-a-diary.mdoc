@@ -1,7 +1,7 @@
 ---
 title: 'My website keeps a diary: the nightly pipeline behind this portfolio'
 date: 2026-11-26
-draft: true
+draft: false
 summary: >-
   Every night, a small data pipeline turns this site's raw page views into clean
   reporting tables and a public stats page. Here is how it works and what
@@ -21,7 +21,7 @@ Most portfolios say "I can build data pipelines." This one runs one every single
 
 **1. A visit becomes a tiny event.** When someone opens a page, the site logs one small row in PostgreSQL: which page, which website sent them, their country and device type. There are no cookies and no names, and nobody is tracked around the internet.
 
-**2. Midnight comes around.** A GitHub Actions job wakes up and runs SQL that turns the messy raw events into clean reporting tables: daily traffic, top pages and where visitors come from.
+**2. At 2:15 AM, the pipeline wakes up.** A GitHub Actions job and runs SQL that turns the messy raw events into clean reporting tables: daily traffic, top pages and where visitors come from.
 
 **3. The job writes its own note.** Every run records when it started, how many rows it processed and whether it succeeded, so I can tell at a glance if something went wrong.
 

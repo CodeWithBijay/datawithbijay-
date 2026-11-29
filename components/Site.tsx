@@ -1,6 +1,7 @@
 // The one-page site. On the server it reads the content you edit in Keystatic (projects, blog posts, Journey)
 // and hands it to the browser as JSON; lib/site.js reads that JSON (#cms-data) to draw the cards and lists.
 import SiteClient from "./SiteClient";
+import markup from "./markup";
 import { siteData } from "@/lib/content";
 
 // Runs while the page is still loading (before the big script), so the right section is visible straight away
@@ -25,8 +26,9 @@ export default async function Site({ page = "home" }: { page?: string }) {
       <style dangerouslySetInnerHTML={{ __html: page === "home" ? "#site:not(.ready) .pg{display:block}" : `#site:not(.ready) #${page}.pg{display:block}` }} />
       {homeCss && <style dangerouslySetInnerHTML={{ __html: homeCss }} />}
       <script id="cms-data" type="application/json" dangerouslySetInnerHTML={{ __html: json }} />
-      <SiteClient />
+      <div id="site" dangerouslySetInnerHTML={{ __html: markup }} />
       <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+      <SiteClient />
     </>
   );
 }

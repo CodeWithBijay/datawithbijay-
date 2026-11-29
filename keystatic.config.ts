@@ -57,6 +57,7 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: "Title", validation: { isRequired: true } }, slug: { label: "Web address name", description: "Used for the file name. Lowercase words with dashes." } }),
         summary: fields.text({ label: "One-line summary", multiline: true, validation: { isRequired: true, length: { max: 240 } } }),
+        result: fields.text({ label: "Headline result", description: 'One real outcome with a number, e.g. "Cut donor report time from 2 hours to 10 minutes". Shown on the project card. Leave empty if you don\'t have one yet.', validation: { length: { max: 140 } } }),
         types: fields.multiselect({ label: "Type (filter chips)", options: TYPES.map((t) => ({ label: t, value: t })), defaultValue: ["Analytics"] }),
         tools: fields.array(fields.text({ label: "Tool" }), { label: "Tools (filter chips)", itemLabel: (p) => p.value || "Tool" }),
         org: fields.text({ label: "Where / for whom", description: 'e.g. "Saint Louis University" or "Personal project"' }),

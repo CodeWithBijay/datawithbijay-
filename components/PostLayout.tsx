@@ -15,10 +15,25 @@ const fmt = (d: string) => {
 
 export default function PostLayout({ p, older, newer, bodyClass = "cp-body" }: { p: LayoutPost; older: Link; newer: Link; bodyClass?: string }) {
   const toc = p.toc.filter((t) => t.level === 2);
+  const S = "https://www.bijay-paudel.com.np", url = `${S}/writing/${p.slug}`;
   const ld = {
-    "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.summary, datePublished: p.date,
-    author: { "@type": "Person", name: "Bijay Paudel", url: "https://www.bijay-paudel.com.np" },
-    mainEntityOfPage: `https://www.bijay-paudel.com.np/writing/${p.slug}`,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting", headline: p.title, description: p.summary, datePublished: p.date, dateModified: p.date,
+        author: { "@type": "Person", "@id": `${S}/#person`, name: "Bijay Paudel", url: S }, publisher: { "@id": `${S}/#person` },
+        image: p.slug === "llm-layers" ? `${S}/og-llm-layers.png` : `${S}/og/writing/${p.slug}`,
+        mainEntityOfPage: url, url, articleSection: p.topic || undefined, keywords: p.tags.length ? p.tags.join(", ") : undefined, inLanguage: "en-US",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: S },
+          { "@type": "ListItem", position: 2, name: "Writing", item: `${S}/writing` },
+          { "@type": "ListItem", position: 3, name: p.title, item: url },
+        ],
+      },
+    ],
   };
   return (
     <>

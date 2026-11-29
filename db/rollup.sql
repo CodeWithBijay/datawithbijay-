@@ -55,9 +55,19 @@ WHERE ts >= (((now() AT TIME ZONE 'America/Chicago')::date - 3)::timestamp AT TI
   AND ts <  (((now() AT TIME ZONE 'America/Chicago')::date)::timestamp     AT TIME ZONE 'America/Chicago')
 GROUP BY 1, 2;
 
+-- clicks that matter (email, LinkedIn, GitHub, résumé, contact form)
+DELETE FROM reporting.daily_clicks WHERE day >= (now() AT TIME ZONE 'America/Chicago')::date - 3;
+INSERT INTO reporting.daily_clicks
+SELECT (ts AT TIME ZONE 'America/Chicago')::date, kind, COUNT(*), COUNT(DISTINCT visitor_id)
+FROM raw.clicks
+WHERE ts >= (((now() AT TIME ZONE 'America/Chicago')::date - 3)::timestamp AT TIME ZONE 'America/Chicago')
+  AND ts <  (((now() AT TIME ZONE 'America/Chicago')::date)::timestamp     AT TIME ZONE 'America/Chicago')
+GROUP BY 1, 2;
+
 -- keep raw events for 90 days only
 DELETE FROM raw.pageviews WHERE ts < now() - interval '90 days';
 DELETE FROM raw.chat_questions WHERE ts < now() - interval '90 days';
+DELETE FROM raw.clicks WHERE ts < now() - interval '90 days';
 -- contact form backups: keep one year
 DELETE FROM raw.contact_messages WHERE ts < now() - interval '365 days';
 

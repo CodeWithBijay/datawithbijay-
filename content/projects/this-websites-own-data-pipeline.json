@@ -19,5 +19,6 @@
     "caseStudy": "/work/pipeline",
     "code": null,
     "live": "/stats"
-  }
+  },
+  "result": "Runs every night unattended since Nov 22, with zero cookies and a public run log"
 }

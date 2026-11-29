@@ -45,12 +45,18 @@ async function load(): Promise<StatsData | null> {
     // day-of-week × hour, read straight from the raw events (last 30 days, Central time)
     const heat = await db`SELECT EXTRACT(ISODOW FROM ts AT TIME ZONE ${CT})::int dow, EXTRACT(HOUR FROM ts AT TIME ZONE ${CT})::int hour, COUNT(*) v
                           FROM raw.pageviews WHERE ts > now() - interval '30 days' GROUP BY 1, 2`.catch(() => []);
+    // clicks that matter: nightly table for past days + today's raw clicks, so it's live
+    const clicks = await db`SELECT kind, SUM(c)::int v FROM (
+                              SELECT kind, clicks c FROM reporting.daily_clicks WHERE day > (now() AT TIME ZONE ${CT})::date - 30 AND day < (now() AT TIME ZONE ${CT})::date
+                              UNION ALL
+                              SELECT kind, 1 FROM raw.clicks WHERE ts >= ((now() AT TIME ZONE ${CT})::date::timestamp AT TIME ZONE ${CT})
+                            ) x GROUP BY kind ORDER BY v DESC`.catch(() => []);
     const pts = (series as Row[]).map((r) => ({ day: iso(r.day), views: n(r.views), visitors: n(r.visitors) }));
     const first = pts.find((p) => p.views > 0)?.day ?? null;
     return {
       kpi: { v: n(kpi[0].v), u: n(kpi[0].u) }, series: pts, firstDay: first,
       pages: kv(pages as Row[], "path"), sources: kv(sources as Row[], "source"), countries: kv(countries as Row[], "country"),
-      devices: kv(devices as Row[], "device"), topics: kv(topics as Row[], "topic"),
+      devices: kv(devices as Row[], "device"), topics: kv(topics as Row[], "topic"), clicks: kv(clicks as Row[], "kind"),
       today: { v: n(today[0].v), u: n(today[0].u) },
       runs: (runs as Row[]).map((r) => ({ status: String(r.status), started_at: ts(r.started_at), finished_at: ts(r.finished_at), raw_rows: n(r.raw_rows) })),
       since: { t: ts(since[0]?.t), total: n(since[0]?.total) },

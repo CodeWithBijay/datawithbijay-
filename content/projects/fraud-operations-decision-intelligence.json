@@ -19,5 +19,6 @@
     "caseStudy": "/work/fraud",
     "code": "https://github.com/CodeWithBijay/fraud-operations-decision-intelligence",
     "live": ""
-  }
+  },
+  "result": "Caught 1.7× more fraud dollars than reviewing the largest alerts first, at the same 50 reviews a day"
 }

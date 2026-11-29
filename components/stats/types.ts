@@ -6,6 +6,7 @@ export type StatsData = {
   series: Pt[];            // last 90 days, oldest first (zeros included)
   firstDay: string | null; // first day with any data
   pages: Kv[]; sources: Kv[]; countries: Kv[]; devices: Kv[]; topics: Kv[];
+  clicks: Kv[];            // email / linkedin / github / resume / contact_form / booking, last 30 days
   today: { v: number; u: number };
   runs: Run[];             // newest first
   since: { t: string | null; total: number };

@@ -1,4 +1,6 @@
-# Builds the site on every push and pull request, so a broken change is caught before Vercel deploys it.
+# Builds the site and clicks through it in a real browser on every push and pull request.
+# In Vercel (Settings → Build and Deployment → Deployment Checks) this job can be made required,
+# so a broken change never reaches bijay-paudel.com.np.
 name: Build check
 
 on:
@@ -8,7 +10,9 @@ on:
 
 jobs:
   build:
+    name: Build and smoke test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,3 +21,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Install browser for the smoke test
+        run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Start the site
+        run: |
+          npx next start -p 3000 &
+          npx --yes wait-on@8 http://localhost:3000 --timeout 60000
+      - name: Smoke test
+        run: node tests/smoke.cjs
+        env:
+          BASE_URL: http://localhost:3000

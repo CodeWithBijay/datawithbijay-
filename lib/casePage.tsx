@@ -9,9 +9,24 @@ export async function CasePage({ slug }: { slug: string }) {
   const i = CASES.findIndex((x) => x.slug === slug);
   const older = i < CASES.length - 1 ? { slug: CASES[i + 1].slug, title: CASES[i + 1].title } : null;
   const newer = i > 0 ? { slug: CASES[i - 1].slug, title: CASES[i - 1].title } : null;
+  const S = "https://www.bijay-paudel.com.np", url = `${S}/work/${slug}`;
   const ld = {
-    "@context": "https://schema.org", "@type": "CreativeWork", name: c.title, description: c.lead.replace(/<[^>]+>/g, ""),
-    author: { "@type": "Person", name: "Bijay Paudel", url: "https://www.bijay-paudel.com.np" }, url: `https://www.bijay-paudel.com.np/work/${slug}`,
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article", headline: c.title, description: c.lead.replace(/<[^>]+>/g, ""), url, mainEntityOfPage: url, image: `${S}/og/work/${slug}`,
+        author: { "@type": "Person", "@id": `${S}/#person`, name: "Bijay Paudel", url: S },
+        keywords: proj ? proj.tools.join(", ") : undefined, about: proj?.result || undefined, inLanguage: "en-US",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: S },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${S}/work` },
+          { "@type": "ListItem", position: 3, name: c.title, item: url },
+        ],
+      },
+    ],
   };
   return (
     <>
