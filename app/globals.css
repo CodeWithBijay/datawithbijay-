@@ -1617,8 +1617,9 @@ html.sk-on{overflow:hidden}
 .sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
 .sky-tip{position:fixed;display:none;z-index:80;pointer-events:none;padding:8px 10px;border:1px solid rgba(94,234,212,.4);border-radius:8px;background:rgba(7,26,44,.95);font:500 11px/1.6 var(--mono);color:var(--mut);white-space:nowrap}
 .sky-tip b{color:var(--mint);font-weight:500}
-.sky-note{position:fixed;left:16px;bottom:12px;z-index:1;pointer-events:none;font:500 10.5px var(--mono);color:rgba(159,189,214,.5);opacity:0;transition:opacity .6s}
-.sky-note[data-on]{opacity:1}
-body:not([data-page=home]) .sky-note,body.pm-on .sky-note{opacity:0!important}
-@media (max-width:760px){.sky-note{display:none}}
-@media print{.sky,.sky-tip,.sky-note{display:none}}
+@media print{.sky,.sky-tip,.sky-cap{display:none}}
+
+/* caption just below FIG. 01 about the night sky */
+.sky-cap{position:absolute;left:0;right:0;top:calc(100% + 12px);margin:0;text-align:right;font:500 10.5px/1.7 var(--mono);letter-spacing:.02em;color:rgba(159,189,214,.6);pointer-events:none}
+.sky-cap span{color:var(--mint);opacity:.8}
+@media (max-width:980px){.sky-cap{position:static;margin-top:12px;padding-top:10px;border-top:1px dashed var(--ln2);text-align:left}}
