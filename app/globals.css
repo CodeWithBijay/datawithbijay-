@@ -1613,3 +1613,12 @@ html.sk-on{overflow:hidden}
 @keyframes tcDot{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-2px)}}
 @media (max-width:560px){.tc-log{padding-left:0}.tc-row{width:100%}}
 @media (prefers-reduced-motion:reduce){.tc-row{opacity:1;transform:none;transition:none}.tc-typing{display:none}}
+/* night-sky background: dim stars are decoration, each bright mint star is one real visit (components/SkyBg.tsx) */
+.sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block}
+.sky-tip{position:fixed;display:none;z-index:80;pointer-events:none;padding:8px 10px;border:1px solid rgba(94,234,212,.4);border-radius:8px;background:rgba(7,26,44,.95);font:500 11px/1.6 var(--mono);color:var(--mut);white-space:nowrap}
+.sky-tip b{color:var(--mint);font-weight:500}
+.sky-note{position:fixed;left:16px;bottom:12px;z-index:1;pointer-events:none;font:500 10.5px var(--mono);color:rgba(159,189,214,.5);opacity:0;transition:opacity .6s}
+.sky-note[data-on]{opacity:1}
+body:not([data-page=home]) .sky-note,body.pm-on .sky-note{opacity:0!important}
+@media (max-width:760px){.sky-note{display:none}}
+@media print{.sky,.sky-tip,.sky-note{display:none}}

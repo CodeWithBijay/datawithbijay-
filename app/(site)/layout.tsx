@@ -1,6 +1,7 @@
 import "../globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import PwaRegister from "@/components/PwaRegister";
+import SkyBg from "@/components/SkyBg";
 
 const SITE = "https://www.bijay-paudel.com.np";
 const DESC = "Data analyst and analytics engineer who turns messy data into clear answers and builds the pipelines behind them with SQL, Python and Power BI.";
@@ -34,6 +35,7 @@ const PERSON = {
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <SkyBg />
       {children}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }} />
       <Analytics />
