@@ -67,7 +67,7 @@ export default function SkyBg() {
       const sec = t / 1000;
       ctx.lineWidth = 1;
       for (const s of streaks) { ctx.strokeStyle = `rgba(125,211,252,${s.a * (0.7 + 0.3 * Math.sin(sec * 0.5 + s.x))})`; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + s.l * 0.45, s.y + s.l); ctx.stroke(); }
-      const px = mx > 0 ? ((mx - W / 2) / W) * 6 : 0, py = my > 0 ? ((my - H / 2) / H) * 6 : 0;
+      const px = 0, py = 0; // stars never react to the cursor; it is only used to find the hovered star
       for (const s of stars) {
         const f = Math.sin(sec * s.s * 1.8 + s.p), g2 = Math.sin(sec * s.s * 0.7 + s.p * 3), a = s.a * Math.max(0.08, 0.5 + 0.5 * f * g2 + 0.25 * f) * 1.5;
         const x = wrap(s.x + UX * 5 * s.k * sec, W, 8) + px * s.r, y = wrap(s.y + UY * 5 * s.k * sec, H, 8) + py * s.r;
@@ -97,8 +97,7 @@ export default function SkyBg() {
         }
       }
       if (hover) {
-        const q = at(hover, t), x = q.x + px * 2, y = q.y + py * 2;
-        ctx.strokeStyle = "rgba(94,234,212,.8)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, hover.r + 5, 0, 6.283); ctx.stroke();
+        const q = at(hover, t), x = q.x, y = q.y;
         const d = hover.d;
         tipEl.innerHTML = `<b>Visitor</b> from ${country(d.c)}<br>read ${d.p.replace(/[<>&]/g, "")}<br>via ${d.s.replace(/[<>&]/g, "")} · ${ago(d.t)}`;
         tipEl.style.display = "block";
