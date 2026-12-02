@@ -7,9 +7,9 @@ import { allow, clientKey } from "@/lib/ratelimit";
 // the RULES keep the visible answer short.
 // If the key is missing or Gemini fails, the browser falls back to Tally's built-in answers.
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 // backups when the main model is busy (set GEMINI_FALLBACKS="model-a,model-b" in Vercel to change them)
-const FALLBACKS = (process.env.GEMINI_FALLBACKS || "gemini-3.1-flash-lite,gemini-3.5-flash").split(",").map((s) => s.trim()).filter(Boolean);
+const FALLBACKS = (process.env.GEMINI_FALLBACKS || "gemini-3.5-flash").split(",").map((s) => s.trim()).filter(Boolean);
 export const maxDuration = 60;
 
 type Turn = { role: "visitor" | "pixel"; text: string };
@@ -29,6 +29,16 @@ const TOPICS: [string, RegExp][] = [
 const topicOf = (q: string, mode: string) => (mode === "jd" ? "job description match" : TOPICS.find(([, r]) => r.test(q))?.[0] || "other");
 
 export async function POST(req: Request) {
+  // instant answers are given in the browser without the AI; the page only reports the topic here so /stats stays complete
+  if (new URL(req.url).searchParams.get("log") === "1") {
+    try {
+      const b = await req.json();
+      const q = typeof b.question === "string" ? b.question.trim().slice(0, 400) : "";
+      if (q && db && b.nostats !== true && (await allow("chatlog", clientKey(req), 60, 600)))
+        await db`INSERT INTO raw.chat_questions (topic, len, mode) VALUES (${topicOf(q, "chat")}, ${q.length}, ${"chat"})`.catch(() => null);
+    } catch {}
+    return NextResponse.json({ ok: true });
+  }
   // 20 questions per 10 minutes per visitor, plus 500 a day for the whole site so the Gemini bill can't run away
   // (counts kept in Neon, see lib/ratelimit.ts; change CHAT_DAILY_CAP in Vercel to adjust the daily cap)
   const who = clientKey(req), daily = Number(process.env.CHAT_DAILY_CAP) || 500;
@@ -58,18 +68,16 @@ export async function POST(req: Request) {
     : `${RULES}\n\nFACTS:\n${FACTS}\n\n${convo ? "CONVERSATION SO FAR:\n" + convo + "\n\n" : ""}Visitor: ${question}\nTally:`;
 
   // Busy Gemini models answer 503/429/500. Try the main model, wait and try it once more, then use a lighter backup model.
-  const body2 = JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: mode === "jd" ? 4096 : 2048, temperature: 0.4 } });
-  const attempts = [MODEL, MODEL, ...FALLBACKS.filter((m) => m !== MODEL)];
+  // fast first: keep the model's hidden thinking to a minimum. If a model rejects that setting, the same request is repeated without it.
+  const mk = (think: boolean) => JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: mode === "jd" ? 4096 : 1024, temperature: 0.4, ...(think ? { thinkingConfig: { thinkingLevel: "minimal" } } : {}) } });
+  const post = (model: string, b: string) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: b, signal: AbortSignal.timeout(12_000) });
+  const attempts = [MODEL, ...FALLBACKS.filter((m) => m !== MODEL), MODEL];
   let lastErr = "no answer";
   for (let i = 0; i < attempts.length; i++) {
-    if (i > 0) await new Promise((res) => setTimeout(res, i === 1 ? 1200 : 300));
+    if (i > 0) await new Promise((res) => setTimeout(res, i === 1 ? 250 : 700));
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${attempts[i]}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: body2,
-        signal: AbortSignal.timeout(15_000),
-      });
+      let r = await post(attempts[i], mk(true));
+      if (r.status === 400) r = await post(attempts[i], mk(false));
       if (!r.ok) {
         lastErr = `upstream ${r.status} (${attempts[i]})`;
         if (r.status === 503 || r.status === 429 || r.status === 500 || r.status === 404) continue; // busy or retired: try the next one
