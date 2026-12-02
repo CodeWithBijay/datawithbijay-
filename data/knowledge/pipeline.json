@@ -1,0 +1,79 @@
+{
+  "project": "pipeline",
+  "title": "This website's own data pipeline",
+  "chunks": [
+    {
+      "id": "pipe-overview",
+      "project": "pipeline",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "website",
+        "analytics",
+        "pipeline",
+        "cookieless",
+        "stats",
+        "project",
+        "overview",
+        "github actions",
+        "postgresql"
+      ],
+      "title": "This website's own data pipeline: overview",
+      "text": "A personal project (2026, live). The site collects its own events without cookies, models them every night and shows the results on a public dashboard at /stats. It runs every night unattended through GitHub Actions. Three schemas: raw, reporting and an ops run log. Raw events are deleted after 90 days.",
+      "source": {
+        "label": "Case study: This website's own data pipeline",
+        "href": "/work/pipeline"
+      }
+    },
+    {
+      "id": "pipe-flow",
+      "project": "pipeline",
+      "focus": [
+        "architecture",
+        "schema"
+      ],
+      "tags": [
+        "collect",
+        "transform",
+        "monitor",
+        "serve",
+        "rollup",
+        "raw.pageviews",
+        "ops.pipeline_runs",
+        "schema",
+        "sql",
+        "hash",
+        "visitor id",
+        "bots"
+      ],
+      "title": "Website pipeline: collect, transform, monitor, serve",
+      "text": "Collect: each page view sends a tiny event to the site's own /api/track route, which filters bots, keeps only the page, referring site, country and device type, and writes one row to raw.pageviews in PostgreSQL. The visitor ID is a one-way hash of connection, browser and date with a secret salt, so a visitor counts once per day but cannot be followed across days. Transform: every night at 2:15 AM Central a GitHub Actions workflow runs rollup.sql, rebuilds the last three days of the reporting tables, then deletes raw events older than 90 days. Monitor: each run writes a row to ops.pipeline_runs with start and end time, status and row counts. Serve: the /stats page reads only the reporting tables and refreshes at most every 10 minutes.",
+      "source": {
+        "label": "Case study: Website pipeline, The pipeline",
+        "href": "/work/pipeline"
+      }
+    },
+    {
+      "id": "pipe-why",
+      "project": "pipeline",
+      "focus": [
+        "tradeoffs"
+      ],
+      "tags": [
+        "idempotent",
+        "timezone",
+        "central time",
+        "privacy",
+        "trade-offs",
+        "design"
+      ],
+      "title": "Website pipeline: design decisions",
+      "text": "Re-runs are safe: the nightly job deletes and rebuilds a rolling three-day window instead of appending, so running it twice or after a missed night gives the same result. Days follow Central time: an early version grouped days in UTC, so a 9 PM visit in St. Louis landed on the next day; day boundaries are now converted to America/Chicago. A source is counted once per visitor, from their first page view of the day. Privacy by design: no cookies, no stored IP addresses, a daily-changing visitor ID and a 90-day limit on raw data.",
+      "source": {
+        "label": "Case study: Website pipeline, Why I built it this way",
+        "href": "/work/pipeline"
+      }
+    }
+  ]
+}

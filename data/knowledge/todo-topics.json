@@ -1,0 +1,110 @@
+{
+  "project": "todo",
+  "title": "Topics not yet verified on the site",
+  "chunks": [
+    {
+      "id": "todo-aa5960",
+      "project": "todo",
+      "status": "todo",
+      "tags": [
+        "aa 5960",
+        "capstone"
+      ],
+      "title": "Graduate capstone (AA 5960) details",
+      "text": "",
+      "source": {
+        "label": "Graduate capstone (AA 5960) details",
+        "href": "/work"
+      },
+      "todo": "TODO: fill in with verified details from the portfolio page before setting status to ready. Not served to visitors while empty."
+    },
+    {
+      "id": "todo-census-mrts",
+      "project": "todo",
+      "status": "todo",
+      "tags": [
+        "census",
+        "mrts",
+        "power bi",
+        "e-commerce"
+      ],
+      "title": "U.S. Census MRTS and e-commerce Power BI dashboard",
+      "text": "",
+      "source": {
+        "label": "U.S. Census MRTS and e-commerce Power BI dashboard",
+        "href": "/work"
+      },
+      "todo": "TODO: fill in with verified details from the portfolio page before setting status to ready. Not served to visitors while empty."
+    },
+    {
+      "id": "todo-pytorch-cnn",
+      "project": "todo",
+      "status": "todo",
+      "tags": [
+        "pytorch",
+        "cnn",
+        "agriculture"
+      ],
+      "title": "PyTorch CNN agriculture prototype",
+      "text": "",
+      "source": {
+        "label": "PyTorch CNN agriculture prototype",
+        "href": "/work"
+      },
+      "todo": "TODO: fill in with verified details from the portfolio page before setting status to ready. Not served to visitors while empty."
+    },
+    {
+      "id": "todo-retail-ml",
+      "project": "todo",
+      "status": "todo",
+      "tags": [
+        "shap",
+        "drift",
+        "retail",
+        "turnover"
+      ],
+      "title": "Retail / turnover predictive modeling with SHAP and drift checks",
+      "text": "",
+      "source": {
+        "label": "Retail / turnover predictive modeling with SHAP and drift checks",
+        "href": "/work"
+      },
+      "todo": "TODO: fill in with verified details from the portfolio page before setting status to ready. Not served to visitors while empty."
+    },
+    {
+      "id": "todo-azure-sql",
+      "project": "todo",
+      "status": "todo",
+      "tags": [
+        "3nf",
+        "sql server",
+        "azure sql"
+      ],
+      "title": "3NF MS SQL Server / Azure SQL database architecture",
+      "text": "",
+      "source": {
+        "label": "3NF MS SQL Server / Azure SQL database architecture",
+        "href": "/work"
+      },
+      "todo": "TODO: fill in with verified details from the portfolio page before setting status to ready. Not served to visitors while empty."
+    },
+    {
+      "id": "todo-credentials",
+      "project": "todo",
+      "status": "todo",
+      "tags": [
+        "ican",
+        "dp-600",
+        "dp-700",
+        "teaching assistant"
+      ],
+      "title": "ICAN CAP-II, Microsoft Fabric DP-600/DP-700 track, Graduate Teaching Assistant",
+      "text": "",
+      "source": {
+        "label": "ICAN CAP-II, Microsoft Fabric DP-600/DP-700 track, Graduate Teaching Assistant",
+        "href": "/work"
+      },
+      "todo": "TODO: fill in with verified details from the portfolio page before setting status to ready. Not served to visitors while empty."
+    }
+  ]
+}

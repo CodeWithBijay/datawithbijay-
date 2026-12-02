@@ -1,0 +1,100 @@
+{
+  "project": "help",
+  "title": "St. Louis HELP impact dashboard",
+  "chunks": [
+    {
+      "id": "help-overview",
+      "project": "help",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "st. louis help",
+        "stl help",
+        "nonprofit",
+        "volunteer",
+        "pipeline",
+        "dashboard",
+        "project",
+        "overview"
+      ],
+      "title": "St. Louis HELP: overview",
+      "text": "Bijay is the volunteer data engineer at St. Louis HELP (2026 to present), a nonprofit that lends donated medical equipment free of charge. He is building the nonprofit's data stack end to end so its impact can be seen in a dashboard and shared with donors automatically. Status: in progress. Four tools: Python, PostgreSQL, GitHub Actions and the Jotform API. The code repository is private.",
+      "source": {
+        "label": "Case study: St. Louis HELP",
+        "href": "/work/help"
+      },
+      "todo": "TODO: sync number of form submissions processed, equipment items tracked, time saved per report and a dashboard screenshot from the portfolio page once available."
+    },
+    {
+      "id": "help-pipeline",
+      "project": "help",
+      "focus": [
+        "architecture",
+        "schema",
+        "overview"
+      ],
+      "tags": [
+        "pipeline",
+        "nightly",
+        "jotform",
+        "api",
+        "postgresql",
+        "raw",
+        "cleaned",
+        "reporting",
+        "github actions",
+        "etl",
+        "layers",
+        "python"
+      ],
+      "title": "St. Louis HELP: how the nightly pipeline works",
+      "text": "Every night a Python job pulls new form submissions from the Jotform API and loads them into PostgreSQL. The data moves through three layers: raw keeps submissions exactly as they arrived, cleaned holds typed, standardised and de-duplicated tables, and reporting holds tables shaped for the dashboard. GitHub Actions runs the whole thing on a schedule, and the reporting layer feeds an impact dashboard and automatic donor reports.",
+      "source": {
+        "label": "Case study: St. Louis HELP, The pipeline",
+        "href": "/work/help"
+      }
+    },
+    {
+      "id": "help-why",
+      "project": "help",
+      "focus": [
+        "tradeoffs",
+        "architecture"
+      ],
+      "tags": [
+        "trade-offs",
+        "why",
+        "design",
+        "raw layer",
+        "cost",
+        "vendor",
+        "donor reports"
+      ],
+      "title": "St. Louis HELP: why it is built this way",
+      "text": "Keep the raw data: because the raw layer is never edited, any cleaning fix can be replayed over the full history. Small and low-cost: Python, PostgreSQL and GitHub Actions are free or cheap to run at this size and widely known, so the nonprofit is not locked into a vendor or into one person. Automate the last mile: donor reports come from the same reporting tables as the dashboard, so the numbers always match.",
+      "source": {
+        "label": "Case study: St. Louis HELP, Why I built it this way",
+        "href": "/work/help"
+      }
+    },
+    {
+      "id": "help-problem",
+      "project": "help",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "problem",
+        "forms",
+        "manual"
+      ],
+      "title": "St. Louis HELP: the problem",
+      "text": "Equipment requests and loans are collected through online forms, so the data lived inside form submissions. Turning that into numbers for the team and for donors was manual, slow and easy to get wrong.",
+      "source": {
+        "label": "Case study: St. Louis HELP, The problem",
+        "href": "/work/help"
+      }
+    }
+  ]
+}

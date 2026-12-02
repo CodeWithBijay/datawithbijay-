@@ -1,0 +1,174 @@
+{
+  "project": "background",
+  "title": "Background and credentials",
+  "chunks": [
+    {
+      "id": "bg-summary",
+      "project": "background",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "summary",
+        "about",
+        "who",
+        "data analyst",
+        "analytics engineer",
+        "open to",
+        "roles",
+        "hire"
+      ],
+      "title": "Who Bijay is",
+      "text": "Bijay Paudel is a data analyst and analytics engineer (analysis first, with hands-on data engineering), based in the United States on Central Time. He turns messy data into clear answers (SQL, Power BI, Excel, statistics, R) and builds the reliable pipelines and tested data models behind them (Python, PostgreSQL, GitHub Actions, Microsoft Fabric). Open to data analyst, analytics engineering and data engineering roles.",
+      "source": {
+        "label": "Home page",
+        "href": "/"
+      }
+    },
+    {
+      "id": "bg-education",
+      "project": "background",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "education",
+        "degree",
+        "university",
+        "saint louis university",
+        "slu",
+        "pokhara",
+        "graduate",
+        "masters"
+      ],
+      "title": "Education",
+      "text": "M.S. in Informatics, concentration in Analytics, at Saint Louis University, graduating December 2026 (coursework: data analytics, statistical methods, Python, R, SQL, pandas, tidyverse). B.S. in Computer Information Systems from Pokhara University, August 2023, Dean's List 2023.",
+      "source": {
+        "label": "Journey",
+        "href": "/journey"
+      }
+    },
+    {
+      "id": "bg-experience",
+      "project": "background",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "experience",
+        "work",
+        "volunteer",
+        "intern",
+        "gsa",
+        "marketing",
+        "jobs",
+        "employment"
+      ],
+      "title": "Experience",
+      "text": "Volunteer Data Engineer at St. Louis HELP (2026 to present). GSA Representative, School for Professional Studies, SLU (present): represents graduate students, plans events, reviews and votes on budgets. PR & Marketing Coordinator, Global Student Connect, SLU (April 2025 to present): digital campaigns, social channels, Google Analytics and Hootsuite data. Digital Strategy Intern, Excelerate (SLU partnership), February to March 2025.",
+      "source": {
+        "label": "Journey",
+        "href": "/journey"
+      },
+      "todo": "TODO: if a Graduate Teaching Assistant role should be listed, add it here once it is on the Journey page."
+    },
+    {
+      "id": "bg-skills",
+      "project": "background",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "skills",
+        "stack",
+        "tools",
+        "sql",
+        "python",
+        "postgresql",
+        "pandas",
+        "numpy",
+        "power bi",
+        "fabric",
+        "azure",
+        "data factory",
+        "synapse",
+        "streamlit",
+        "git",
+        "statistics",
+        "etl"
+      ],
+      "title": "Skills and tools",
+      "text": "SQL, Python, PostgreSQL, pandas, NumPy, ETL/ELT, data modeling, GitHub Actions, Git, Microsoft Fabric, Azure Data Factory, Azure Synapse, Power BI, Streamlit, statistics, Jupyter, Jotform API. Also Excel and R.",
+      "source": {
+        "label": "Stack",
+        "href": "/stack"
+      }
+    },
+    {
+      "id": "bg-certs",
+      "project": "background",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "certificates",
+        "certifications",
+        "codecademy",
+        "sql"
+      ],
+      "title": "Certificates",
+      "text": "Advanced SQL Data Analysis (Codecademy) and the Computer Science Career Path (Codecademy).",
+      "source": {
+        "label": "Journey",
+        "href": "/journey"
+      },
+      "todo": "TODO: add Microsoft Fabric exam status (DP-600 / DP-700) here only when it is on the portfolio page."
+    },
+    {
+      "id": "bg-auth",
+      "project": "background",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "visa",
+        "sponsorship",
+        "opt",
+        "stem opt",
+        "work authorization",
+        "f-1",
+        "e-verify",
+        "i-983",
+        "authorized"
+      ],
+      "title": "Work authorization",
+      "text": "Bijay is an F-1 international student. After graduating in December 2026 he is eligible to work in the U.S. on OPT (12 months) followed by the STEM OPT extension (24 months), up to 3 years in total. He does not need visa sponsorship to start working. For the STEM OPT period the employer must be enrolled in E-Verify and sign the standard Form I-983 training plan. For anything beyond that, such as long-term sponsorship, ask Bijay directly.",
+      "source": {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    },
+    {
+      "id": "bg-contact",
+      "project": "background",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "contact",
+        "email",
+        "linkedin",
+        "github",
+        "resume",
+        "reach",
+        "hire"
+      ],
+      "title": "How to reach Bijay",
+      "text": "Email hello@bijay-paudel.com.np, use the contact form on the Contact page, LinkedIn linkedin.com/in/b-paudel, GitHub github.com/CodeWithBijay, or the résumé on this site.",
+      "source": {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "answers": {
+    "walk through the fraud operations decision intelligence architecture": {
+      "text": "**Fraud Operations Decision Intelligence** is a master's research project (team of 2, shipped 2026) that tells a fraud team which alerts to review first and forecasts whether tomorrow's alerts will exceed capacity [1].\n\n**Data and features**\n- The public IEEE-CIS dataset (590,540 card transactions) sits in PostgreSQL. Customer, account and device identities were generated and validated, since the data has no customer IDs [2].\n- Behavioural features (30-day average spend, 24-hour transaction count, amount z-score, hours since previous transaction) are built in SQL, point-in-time, using only earlier transactions [2].\n- Six rules that never look at the fraud label create 23,688 alerts over 182 days [2].\n\n**Models and app**\n- A logistic regression estimates each alert's fraud probability, and a Poisson regression forecasts tomorrow's alert count with a 90% range [3].\n- The Streamlit app ranks the queue by expected exposure, explains each alert, runs what-if scenarios and records analyst decisions back to PostgreSQL [2].\n\n**Evaluation**\n- Time-based split (60/15/25), final test run once, five leakage checks passed [4].\n- Result: 32.7% of fraud dollars caught at 50 reviews a day, versus 19.7% for 'largest amount first' [5].",
+      "cite": [
+        "fraud-overview",
+        "fraud-architecture",
+        "fraud-models",
+        "fraud-evaluation",
+        "fraud-results"
+      ]
+    },
+    "how does the st. louis help nightly pipeline work?": {
+      "text": "**St. Louis HELP** is a nonprofit that lends donated medical equipment free of charge. Bijay is its volunteer data engineer and is building the data stack end to end (in progress) [1].\n\n**Every night**\n1. A Python job pulls new form submissions from the Jotform API and loads them into PostgreSQL [2].\n2. Data moves through three layers: **raw** (exactly as it arrived), **cleaned** (typed, standardised, de-duplicated) and **reporting** (shaped for the dashboard) [2].\n3. GitHub Actions runs the whole thing on a schedule. The reporting layer feeds an impact dashboard and automatic donor reports [2].\n\n**Why this design**\n- The raw layer is never edited, so any cleaning fix can be replayed over the full history [3].\n- Python, PostgreSQL and GitHub Actions are cheap and widely known, so the nonprofit is not locked in to a vendor [3].\n- Donor reports come from the same tables as the dashboard, so the numbers always match [3].",
+      "cite": [
+        "help-overview",
+        "help-pipeline",
+        "help-why"
+      ]
+    },
+    "summary of his data & analytics engineering experience": {
+      "text": "Bijay is a data analyst and analytics engineer who is finishing an M.S. in Informatics (Analytics) at Saint Louis University in December 2026 [1].\n\n- **Data engineering:** volunteer data engineer at St. Louis HELP, running a nightly Jotform to PostgreSQL pipeline with raw, cleaned and reporting layers on GitHub Actions [2].\n- **Analytics and ML:** a fraud-alert prioritisation project (logistic regression, Poisson forecast, Streamlit) that caught 1.7x more fraud dollars than reviewing the largest alerts first [3].\n- **Own pipeline:** this website collects cookieless events, rolls them up nightly and serves a public /stats dashboard [4].\n- **Tools:** SQL, Python, PostgreSQL, pandas, Power BI, Microsoft Fabric, Azure Data Factory and Synapse, GitHub Actions [5].\n\nHe is open to data analyst, analytics engineering and data engineering roles, and can work in the U.S. on OPT + STEM OPT with no sponsorship needed to start.",
+      "cite": [
+        "bg-summary",
+        "help-overview",
+        "fraud-overview",
+        "pipe-overview",
+        "bg-skills"
+      ]
+    }
+  }
+}

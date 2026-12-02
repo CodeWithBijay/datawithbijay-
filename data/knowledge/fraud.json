@@ -1,0 +1,165 @@
+{
+  "project": "fraud",
+  "title": "Fraud Operations Decision Intelligence",
+  "chunks": [
+    {
+      "id": "fraud-overview",
+      "project": "fraud",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "fraud",
+        "project",
+        "overview",
+        "streamlit",
+        "logistic regression",
+        "postgresql",
+        "capstone",
+        "master's"
+      ],
+      "title": "Fraud Operations Decision Intelligence: overview",
+      "text": "Master's research project at Saint Louis University (team of 2), shipped in 2026. A decision-support app that tells a fraud team which alerts to review first and forecasts whether tomorrow's alerts will exceed their capacity. Built with Python, PostgreSQL, logistic regression and Streamlit. Headline result: 32.7% of fraud dollars caught at 50 reviews a day, which is 1.7x better than reviewing the largest amount first (19.7%).",
+      "source": {
+        "label": "Case study: Fraud Operations Decision Intelligence",
+        "href": "/work/fraud"
+      }
+    },
+    {
+      "id": "fraud-problem",
+      "project": "fraud",
+      "focus": [
+        "overview",
+        "tradeoffs"
+      ],
+      "tags": [
+        "fraud",
+        "problem",
+        "kpi",
+        "capacity",
+        "decision"
+      ],
+      "title": "Fraud project: the problem and the decisions",
+      "text": "A digital bank's alert rules create more fraud alerts each day than its analysts can review, and alerts left more than 24 hours can let fraud through. The decision-maker is a Fraud Operations Lead with two questions. Prioritize: which of today's alerts should the team review first (every shift). Plan capacity: how many alerts tomorrow and will they exceed capacity (the evening before). Success is measured by two KPIs: fraud value captured in the alerts the team can review, and daily alert overflow beyond capacity.",
+      "source": {
+        "label": "Case study: Fraud, The problem",
+        "href": "/work/fraud"
+      }
+    },
+    {
+      "id": "fraud-architecture",
+      "project": "fraud",
+      "focus": [
+        "architecture",
+        "schema"
+      ],
+      "tags": [
+        "fraud",
+        "architecture",
+        "schema",
+        "sql",
+        "postgresql",
+        "features",
+        "point-in-time",
+        "alerts",
+        "streamlit",
+        "rules"
+      ],
+      "title": "Fraud project: architecture and data",
+      "text": "The public IEEE-CIS fraud dataset (590,540 card transactions) was loaded into PostgreSQL. Because it has no customer IDs, customer, account and device identities were generated and validated so customer history could be calculated. Behavioural features (30-day average spend, 24-hour transaction count, amount z-score, hours since previous transaction) are built in SQL point-in-time, using only earlier transactions. Six rules that never look at the fraud label create 23,688 alerts over 182 days. The Streamlit app ranks the queue, explains each alert, runs what-if scenarios, records analyst decisions back to PostgreSQL, and includes an AI assistant that answers questions from the project documents.",
+      "source": {
+        "label": "Case study: Fraud, How it works",
+        "href": "/work/fraud"
+      }
+    },
+    {
+      "id": "fraud-models",
+      "project": "fraud",
+      "focus": [
+        "modeling",
+        "tradeoffs"
+      ],
+      "tags": [
+        "fraud",
+        "model",
+        "logistic regression",
+        "poisson",
+        "forecast",
+        "machine learning",
+        "ml",
+        "scoring"
+      ],
+      "title": "Fraud project: models",
+      "text": "Two Python models sit on top of the SQL features: a logistic regression that estimates each alert's fraud probability, and a Poisson regression that forecasts tomorrow's alert count with a 90% range. Alerts are ranked by expected exposure (fraud probability x amount).",
+      "source": {
+        "label": "Case study: Fraud, How it works",
+        "href": "/work/fraud"
+      }
+    },
+    {
+      "id": "fraud-results",
+      "project": "fraud",
+      "focus": [
+        "results"
+      ],
+      "tags": [
+        "fraud",
+        "results",
+        "metrics",
+        "accuracy",
+        "baseline",
+        "captured"
+      ],
+      "title": "Fraud project: results",
+      "text": "Ranking alerts by expected exposure caught 32.7% of fraud dollars at 50 reviews a day, versus 19.7% for 'largest amount first' (1.7x better). On the final test set the volume forecast was off by 41.5 alerts a day against 56.8 for the best simple baseline ('same as yesterday'), and correctly flagged overflow days at a capacity of 50 with 91% accuracy.",
+      "source": {
+        "label": "Case study: Fraud, Results",
+        "href": "/work/fraud"
+      }
+    },
+    {
+      "id": "fraud-evaluation",
+      "project": "fraud",
+      "focus": [
+        "modeling",
+        "tradeoffs",
+        "architecture"
+      ],
+      "tags": [
+        "fraud",
+        "leakage",
+        "validation",
+        "time split",
+        "evaluation",
+        "test",
+        "honest"
+      ],
+      "title": "Fraud project: evaluation and leakage guards",
+      "text": "The tool is used on future days, so a random split would leak future patterns into training. Data were split by time: 60% development, 15% validation and 25% final test. Every modeling choice was made on validation data using rules written down in advance, and the final test was run once. Five leakage checks passed, for example 0 of 501,015 feature rows used a later transaction. One improvement was tried per model.",
+      "source": {
+        "label": "Case study: Fraud, Doing the evaluation honestly",
+        "href": "/work/fraud"
+      }
+    },
+    {
+      "id": "fraud-links",
+      "project": "fraud",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "fraud",
+        "code",
+        "github",
+        "demo",
+        "link"
+      ],
+      "title": "Fraud project: links",
+      "text": "Code: github.com/CodeWithBijay/fraud-operations-decision-intelligence. A live app (sign-in required) and a 7-minute demo are linked from the case study page.",
+      "source": {
+        "label": "Case study: Fraud",
+        "href": "/work/fraud"
+      }
+    }
+  ]
+}
