@@ -1,6 +1,7 @@
 {
-  "title": "Fraud Operations Decision Intelligence",
+  "title": "Drift Aware-Fraud Operations Decision Intelligence",
   "summary": "Scores fraud alerts with a logistic regression model on PostgreSQL and serves a ranked queue in Streamlit, so analysts review the riskiest cases first.",
+  "result": "Caught 1.7× more fraud dollars than reviewing the largest alerts first, at the same 50 reviews a day",
   "types": [
     "Analytics",
     "Machine Learning"
@@ -17,8 +18,6 @@
   "featured": true,
   "links": {
     "caseStudy": "/work/fraud",
-    "code": "https://github.com/CodeWithBijay/fraud-operations-decision-intelligence",
-    "live": ""
-  },
-  "result": "Caught 1.7× more fraud dollars than reviewing the largest alerts first, at the same 50 reviews a day"
+    "code": "https://github.com/CodeWithBijay/fraud-operations-decision-intelligence"
+  }
 }
