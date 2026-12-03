@@ -11,7 +11,8 @@
         "Removed duplicate and test entries with a one-way hashed key per person, so every total counts people, not form submissions.",
         "Built a password-protected impact dashboard with automatic PDF donor reports.",
         "Kept privacy first: totals only, no names or addresses, and groups smaller than 10 hidden."
-      ]
+      ],
+      "tags": []
     },
     {
       "when": "present",
@@ -22,7 +23,8 @@
         "Represent graduate students of the School for Professional Studies.",
         "Help plan programs and events for students.",
         "Review and vote on budgets for student organizations."
-      ]
+      ],
+      "tags": []
     },
     {
       "when": "Apr 2025 — present",
@@ -33,7 +35,8 @@
         "Plan digital campaigns across the organization's social channels.",
         "Track engagement with Google Analytics and Hootsuite.",
         "Use the engagement data to refine the content strategy."
-      ]
+      ],
+      "tags": []
     },
     {
       "when": "Feb — Mar 2025",
@@ -44,7 +47,15 @@
         "Analyzed the organization's current digital marketing practices.",
         "Proposed social media and SEO improvements.",
         "Presented a campaign strategy to faculty and peers."
-      ]
+      ],
+      "tags": []
+    },
+    {
+      "when": "SLU",
+      "title": "STUDENT ",
+      "org": "SLU",
+      "points": [],
+      "tags": []
     }
   ],
   "education": [
@@ -52,14 +63,18 @@
       "when": "expected Dec 2026",
       "title": "M.S. in Informatics, Analytics",
       "org": "Saint Louis University",
-      "details": "Coursework in data analytics, statistical methods and technology applications with Python, R, SQL, pandas and the tidyverse."
+      "details": "Coursework in data analytics, statistical methods and technology applications with Python, R, SQL, pandas and the tidyverse.",
+      "points": [],
+      "tags": []
     },
     {
       "when": "Aug 2023",
       "title": "B.S. in Computer Information Systems",
       "org": "Pokhara University",
       "details": "Database management, data analysis and modeling, business statistics, systems analysis and IT project management, with a major project and an internship.",
-      "highlight": "★ Dean's List 2023"
+      "highlight": "★ Dean's List 2023",
+      "points": [],
+      "tags": []
     }
   ],
   "certificates": [
@@ -67,13 +82,17 @@
       "when": "certificate",
       "title": "Advanced SQL Data Analysis",
       "org": "Codecademy",
-      "details": "Professional certification in advanced SQL for data analysis."
+      "details": "Professional certification in advanced SQL for data analysis.",
+      "points": [],
+      "tags": []
     },
     {
       "when": "certificate",
       "title": "Computer Science Career Path",
       "org": "Codecademy",
-      "details": "Programming, data structures and algorithms."
+      "details": "Programming, data structures and algorithms.",
+      "points": [],
+      "tags": []
     }
   ]
 }
