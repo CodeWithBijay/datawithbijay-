@@ -18,6 +18,7 @@
   "featured": true,
   "links": {
     "caseStudy": "/work/fraud",
-    "code": "https://github.com/CodeWithBijay/fraud-operations-decision-intelligence"
+    "code": "https://github.com/CodeWithBijay/fraud-operations-decision-intelligence",
+    "live": "https://fraud-operations-decision-intelligence-group4.streamlit.app/"
   }
 }
