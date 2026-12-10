@@ -14,11 +14,9 @@
   ],
   "org": "St. Louis HELP",
   "year": 2026,
-  "status": "In progress",
+  "status": "Shipped",
   "featured": true,
   "links": {
-    "caseStudy": "/work/help",
-    "code": null,
-    "live": ""
+    "caseStudy": "/work/help"
   }
 }
