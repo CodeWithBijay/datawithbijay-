@@ -1,6 +1,6 @@
 # Bijay Paudel
 
-> Data analyst and analytics engineer based in St. Louis, Missouri (United States). Bijay turns messy data into clear answers with SQL, Python, Power BI and statistics, and builds the pipelines and tested data models behind them (PostgreSQL, GitHub Actions, Microsoft Fabric). M.S. in Informatics (Analytics), Saint Louis University, graduating December 2026. Open to data analyst, analytics engineering and data engineering roles.
+> Data analyst and analytics engineer based in St. Louis, Missouri (United States). Bijay turns messy data into clear answers with SQL, Python, Power BI and statistics, and builds the pipelines and tested data models behind them (PostgreSQL, GitHub Actions, Microsoft Fabric). M.S. in Informatics (Analytics), Saint Louis University, graduated December 2026. Open to data analyst, analytics engineering and data engineering roles.
 
 Summaries and links to this site are welcome. The content may not be used to train AI models (see /ai.txt and /robots.txt).
 

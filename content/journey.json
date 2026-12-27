@@ -15,26 +15,26 @@
       "tags": []
     },
     {
-      "when": "present",
+      "when": "until Dec 2026",
       "title": "GSA Representative",
       "org": "School for Professional Studies, SLU",
-      "details": "Represent graduate students, help plan programs and events, and review and vote on budgets for student organizations.",
+      "details": "Represented graduate students, helped plan programs and events, and reviewed and voted on budgets for student organizations.",
       "points": [
-        "Represent graduate students of the School for Professional Studies.",
-        "Help plan programs and events for students.",
-        "Review and vote on budgets for student organizations."
+        "Represented graduate students of the School for Professional Studies.",
+        "Helped plan programs and events for students.",
+        "Reviewed and voted on budgets for student organizations."
       ],
       "tags": []
     },
     {
-      "when": "Apr 2025 — present",
+      "when": "Apr 2025 — Dec 2026",
       "title": "PR & Marketing Coordinator",
       "org": "Global Student Connect, SLU",
-      "details": "Plan digital campaigns and manage social channels, using Google Analytics and Hootsuite engagement data to refine content strategy.",
+      "details": "Planned digital campaigns and managed social channels, using Google Analytics and Hootsuite engagement data to refine content strategy.",
       "points": [
-        "Plan digital campaigns across the organization's social channels.",
-        "Track engagement with Google Analytics and Hootsuite.",
-        "Use the engagement data to refine the content strategy."
+        "Planned digital campaigns across the organization's social channels.",
+        "Tracked engagement with Google Analytics and Hootsuite.",
+        "Used the engagement data to refine the content strategy."
       ],
       "tags": []
     },
@@ -53,7 +53,7 @@
   ],
   "education": [
     {
-      "when": "expected Dec 2026",
+      "when": "Dec 2026",
       "title": "M.S. in Informatics, Analytics",
       "org": "Saint Louis University",
       "details": "Coursework in data analytics, statistical methods and technology applications with Python, R, SQL, pandas and the tidyverse.",

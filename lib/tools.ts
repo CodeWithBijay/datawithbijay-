@@ -54,7 +54,7 @@ export function matchJD(jd: string) {
   return {
     matches: pick("match"), partial: pick("partial"), gaps: pick("gap"),
     note: hit.length ? "Requirements were detected by keyword; judge seniority, years of experience and domain from the job text itself." : "No known skills were detected in this text. Say so honestly and ask the visitor to paste the full job description.",
-    reminder: "Bijay graduates December 2026 and can work in the U.S. on OPT + STEM OPT with no sponsorship needed to start.",
+    reminder: "Bijay graduated in December 2026. His OPT approval is pending; once approved he can work in the U.S. on OPT + STEM OPT with no sponsorship needed to start.",
   };
 }
 
