@@ -137,10 +137,13 @@
         "certificates",
         "certifications",
         "codecademy",
+        "microsoft",
+        "fabric",
+        "dp-600",
         "sql"
       ],
       "title": "Certificates",
-      "text": "Advanced SQL Data Analysis (Codecademy) and the Computer Science Career Path (Codecademy).",
+      "text": "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600, December 2026), Advanced SQL Data Analysis (Codecademy) and the Computer Science Career Path (Codecademy).",
       "source": {
         "label": "Journey",
         "href": "/journey"

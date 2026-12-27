@@ -73,6 +73,14 @@
   "certificates": [
     {
       "when": "certificate",
+      "title": "Microsoft Certified: Fabric Analytics Engineer Associate",
+      "org": "Microsoft",
+      "details": "Earned December 2026 by passing exam DP-600.",
+      "points": [],
+      "tags": []
+    },
+    {
+      "when": "certificate",
       "title": "Advanced SQL Data Analysis",
       "org": "Codecademy",
       "details": "Professional certification in advanced SQL for data analysis.",
