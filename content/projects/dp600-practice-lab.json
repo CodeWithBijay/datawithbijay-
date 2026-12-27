@@ -1,0 +1,23 @@
+{
+  "title": "DP-600 Practice Lab",
+  "summary": "A free, unofficial study app for Microsoft's DP-600 Fabric exam: lessons, a mock exam, flashcards, SQL, KQL and DAX drills, and progress tracking.",
+  "result": "1,452 practice questions across 60 topics, plus 36 hands-on lab tasks",
+  "types": [
+    "Analytics"
+  ],
+  "tools": [
+    "JavaScript",
+    "SQL",
+    "KQL",
+    "DAX",
+    "Microsoft Fabric"
+  ],
+  "org": "Personal project",
+  "year": 2026,
+  "status": "Live",
+  "featured": true,
+  "links": {
+    "code": "https://github.com/CodeWithBijay/dp600",
+    "live": "https://dp600.paudelbijay.com"
+  }
+}

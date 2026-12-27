@@ -73,6 +73,29 @@
       "todo": "TODO: if a Graduate Teaching Assistant role should be listed, add it here once it is on the Journey page."
     },
     {
+      "id": "bg-dp600",
+      "project": "background",
+      "focus": [
+        "overview"
+      ],
+      "tags": [
+        "dp-600",
+        "dp600",
+        "fabric",
+        "practice",
+        "exam",
+        "app",
+        "project",
+        "study"
+      ],
+      "title": "DP-600 Practice Lab",
+      "text": "DP-600 Practice Lab (2026, live at dp600.paudelbijay.com): Bijay’s free, unofficial study app for the DP-600 Fabric Analytics Engineer exam, with 1,452 practice questions across 60 topics, lessons, a mock exam, flashcards, SQL, KQL and DAX drills and 36 lab tasks. Some questions and flashcards are by mattamundson, used with permission.",
+      "source": {
+        "label": "Work",
+        "href": "/work"
+      }
+    },
+    {
       "id": "bg-skills",
       "project": "background",
       "focus": [
